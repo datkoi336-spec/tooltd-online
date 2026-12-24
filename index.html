@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>toolTD AI Sale — tooltd.online</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <meta name="description" content="toolTD AI Sale Cloud — Bản Demo Web SaaS quản lý 140+ Page Pancake tự động chốt đơn 24/7." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tooltd-demo-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #050816;
+      --content: #091124;
+      --card: rgba(11, 17, 36, 0.88);
+      --sidebar: rgba(8, 13, 28, 0.92);
+      --border: rgba(0, 229, 255, 0.18);
+      --card-border: rgba(0, 229, 255, 0.12);
+      --foreground: #eaf4ff;
+      --muted-foreground: #8ea4c8;
+      --placeholder: #5f7599;
+      --primary: #00e5ff;
+      --primary-foreground: #03131f;
+      --secondary: rgba(20, 31, 61, 0.9);
+      --secondary-foreground: #dbeafe;
+      --accent: #a78bfa;
+      --link: #38bdf8;
+      --success: #00f5a0;
+      --warning: #ffb800;
+      --error: #ff4d6d;
+      --chart-1: #00e5ff;
+      --chart-2: #8b5cf6;
+      --chart-3: #00f5a0;
+      --chart-4: #ffb800;
+    }
+    [data-theme="light"] {
+      --background: #eef3fa;
+      --content: #f4f7fc;
+      --card: rgba(255, 255, 255, 0.94);
+      --sidebar: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.12);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #7c3aed;
+      --link: #0284c7;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+      --chart-1: #0284c7;
+      --chart-2: #7c3aed;
+      --chart-3: #059669;
+      --chart-4: #d97706;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(900px 520px at 12% -8%, rgba(0, 229, 255, 0.13), transparent 60%),
+        radial-gradient(820px 520px at 92% 8%, rgba(139, 92, 246, 0.14), transparent 60%),
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    [data-theme="light"] body {
+      background-image:
+        radial-gradient(800px 450px at 10% -5%, rgba(2, 132, 199, 0.09), transparent 60%),
+        radial-gradient(750px 450px at 90% 10%, rgba(124, 58, 237, 0.08), transparent 60%);
+    }
+    header {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; }
+    .tab-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-dot { animation: pulseDot 1.8s infinite; }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Demo Role Switcher Bar -->
+  <header class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)] px-3 sm:px-5 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="logo.jpg" alt="toolTD" class="w-8 h-8 rounded-lg object-cover border border-[var(--border)] shrink-0" />
+        <div class="min-w-0">
+          <div class="font-bold text-sm leading-tight truncate">toolTD AI Sale</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-tight">tooltd.online • Bản Demo Web SaaS (140+ Page)</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto tab-scroll max-w-full">
+        <button data-role="login" class="role-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] transition">
+          🔐 Đăng nhập
+        </button>
+        <button data-role="customer" class="role-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] transition">
+          👤 Khách hàng
+        </button>
+        <button data-role="admin" class="role-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] transition">
+          🛡️ Admin (140 Page)
+        </button>
+        <button id="btn-theme-toggle" type="button" title="Đổi giao diện Sáng / Tối" class="px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section id="view-login" class="hidden max-w-md mx-auto px-4 py-10 sm:py-16 fade-in">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <img src="logo.jpg" alt="toolTD" class="w-14 h-14 rounded-xl object-cover border border-[var(--border)] mx-auto" />
+        <h1 class="text-xl font-bold">toolTD AI Sale Cloud</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Đăng nhập bằng tài khoản được cấp • Không cần cài đặt lên máy</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div class="space-y-1.5">
+          <label class="text-xs font-medium text-[var(--muted-foreground)] block">Tài khoản</label>
+          <input id="login-user" type="text" value="shop_laos_01" placeholder="Nhập tài khoản..." class="w-full px-3 py-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-xs font-medium text-[var(--muted-foreground)] block">Mật khẩu</label>
+          <input id="login-pass" type="password" value="••••••••" placeholder="Nhập mật khẩu..." class="w-full px-3 py-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition">
+          Đăng nhập
+        </button>
+      </form>
+
+      <div class="border-t border-[var(--card-border)] pt-4 space-y-2">
+        <p class="text-xs text-[var(--muted-foreground)] text-center">Vào nhanh bản demo (1 chạm):</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="btn-demo-customer" type="button" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90 transition">
+            👤 Thử Khách hàng
+          </button>
+          <button id="btn-demo-admin" type="button" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90 transition">
+            🛡️ Thử Admin
+          </button>
+        </div>
+      </div>
+
+      <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1">
+        <div class="font-medium text-[var(--foreground)]">Khách hàng KHÔNG thấy gì?</div>
+        <div>• Không cần tự tạo API Key AI, không cần Proxy</div>
+        <div>• Chỉ nhập <strong>Page ID</strong>, <strong>Pancake Token</strong> và <strong>Câu trả lời nhanh + Ảnh</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER PORTAL ==================== -->
+  <section id="view-customer" class="hidden max-w-7xl mx-auto flex flex-col md:flex-row min-h-[600px] fade-in">
+    <!-- Sidebar (Desktop) / Top Tab Strip (Mobile) -->
+    <aside class="w-full md:w-64 shrink-0 bg-[var(--sidebar)] border-b md:border-b-0 md:border-r border-[var(--border)] p-3 md:p-4 flex flex-col gap-3">
+      <div class="hidden md:block pb-3 border-b border-[var(--card-border)] space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-sm truncate">shop_laos_01</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">Đang chạy</span>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">Gói <span id="sidebar-plan-limit">5</span> Page • Còn <strong>26 ngày</strong></div>
+        <div class="text-xs text-[var(--muted-foreground)]">AI Cloud tự động xoay (ẩn API)</div>
+      </div>
+
+      <nav class="flex md:flex-col gap-1.5 overflow-x-auto tab-scroll pb-1 md:pb-0">
+        <button data-ctab="overview" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+          <span>📊</span><span>Tổng quan</span>
+        </button>
+        <button data-ctab="pages" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+          <span>🔗</span><span>Quản lý Page (ID & Token)</span>
+        </button>
+        <button data-ctab="replies" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+          <span>⚡</span><span>Câu trả lời nhanh & Ảnh</span>
+        </button>
+        <button data-ctab="followup" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+          <span>⏱️</span><span>Cài đặt Follow-up</span>
+        </button>
+        <button data-ctab="orders" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+          <span>💬</span><span>Hội thoại & Đơn hàng</span>
+        </button>
+      </nav>
+
+      <div class="hidden md:block mt-auto pt-3 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] space-y-1.5">
+        <div class="flex items-center gap-1.5 text-[var(--success)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)] pulse-dot"></span>
+          <span>Hệ thống AI v1.1.17 ổn định</span>
+        </div>
+        <div class="text-xs">Hạn dùng: 20/01/2027</div>
+      </div>
+    </aside>
+
+    <!-- Customer Main Content -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 space-y-5">
+
+      <!-- Tab: Overview -->
+      <div id="ctab-overview" class="ctab-panel space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Tổng quan hoạt động</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Số liệu hôm nay • Tự động reset 00:00 mỗi ngày</p>
+          </div>
+          <select id="overview-page-filter" class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="all">Tất cả Page</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="overview-kpis"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">Biểu đồ mã đã chốt đơn hôm nay</h3>
+              <span class="text-xs text-[var(--muted-foreground)]" id="chart-total-label">0 đơn</span>
+            </div>
+            <div id="overview-chart" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-sm font-semibold">Bật / tắt nhanh</h3>
+            <div id="overview-quick-toggles" class="space-y-3"></div>
+            <div class="pt-3 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] space-y-1">
+              <div class="font-medium text-[var(--foreground)]">Luồng bắt đầu nhanh:</div>
+              <div>1. Vào <strong>Quản lý Page</strong> → dán ID & Token</div>
+              <div>2. Vào <strong>Câu trả lời nhanh</strong> → thêm mã & ảnh</div>
+              <div>3. Bật AI là bot tự chốt đơn 24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Pages (ID & Token) -->
+      <div id="ctab-pages" class="ctab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Quản lý Page (Nhập ID & Pancake Token)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Token được mã hóa an toàn trên server • Khách không cần tạo file .env</p>
+          </div>
+          <button id="btn-toggle-add-page" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+            + Thêm Page mới
+          </button>
+        </div>
+
+        <!-- Quota Bar -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium">Hạn mức gói của bạn</span>
+            <span id="page-quota-text" class="font-semibold text-[var(--primary)]">3 / 5 Page</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="page-quota-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 60%"></div>
+          </div>
+        </div>
+
+        <!-- Add Page Form -->
+        <div id="add-page-card" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">Kết nối Page Pancake mới</h3>
+            <button id="btn-close-add-page" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Đóng ✕</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Tên Page (tự đặt)</label>
+              <input id="new-page-name" type="text" placeholder="VD: Thời Trang Luang Prabang" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Page ID (từ Pancake)</label>
+              <input id="new-page-id" type="text" placeholder="VD: 112233445566" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Pancake Access Token</label>
+              <input id="new-page-token" type="password" placeholder="Dán token Pancake..." class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div id="test-conn-result" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"></div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-test-page-conn" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90 transition">
+              🔌 Kiểm tra kết nối
+            </button>
+            <button id="btn-save-new-page" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+              💾 Lưu & Bật Bot
+            </button>
+          </div>
+        </div>
+
+        <!-- Pages List -->
+        <div id="pages-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Tab: Quick Replies & Products -->
+      <div id="ctab-replies" class="ctab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Câu trả lời nhanh & Ảnh sản phẩm</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Dùng để gửi ngay khi khách nhắn từ bài quảng cáo / Botcake (không tốn token AI)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-import-excel" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90 transition">
+              📥 Import Excel (.xlsx)
+            </button>
+            <button id="btn-toggle-add-qr" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+              + Thêm mã sản phẩm
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="qr-page-filter" class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+          <input id="qr-search" type="text" placeholder="Tìm mã hoặc tên sản phẩm (VD: V40, D161)..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <!-- Add Quick Reply Form -->
+        <div id="add-qr-card" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold" id="qr-form-title">Thêm mã & câu trả lời nhanh</h3>
+            <button id="btn-close-add-qr" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Đóng ✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Mã sản phẩm</label>
+              <input id="qr-code" type="text" placeholder="VD: V40" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Tên sản phẩm</label>
+              <input id="qr-name" type="text" placeholder="VD: Đèn LED xe 24V" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Giá bán</label>
+              <input id="qr-price" type="text" placeholder="VD: 135,000 ກີບ" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs text-[var(--muted-foreground)]">Nội dung câu trả lời nhanh</label>
+              <button id="btn-insert-lao-footer" type="button" class="text-xs text-[var(--link)] hover:underline">
+                + Chèn câu xin SĐT / Địa chỉ & Freeship Lào
+              </button>
+            </div>
+            <textarea id="qr-content" rows="4" placeholder="Nhập nội dung báo giá / câu trả lời nhanh..." class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90 transition">
+              <span>📷 Tải ảnh sản phẩm</span>
+              <input id="qr-image-input" type="file" accept="image/*" class="hidden" />
+            </label>
+            <div id="qr-image-preview-wrap" class="hidden items-center gap-2">
+              <img id="qr-image-preview" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover border border-[var(--border)]" />
+              <span class="text-xs text-[var(--success)]">Đã chọn ảnh (tự nén ~200 KB)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-save-qr" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+              💾 Lưu câu trả lời nhanh
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Replies Grid -->
+        <div id="qr-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Tab: Follow-up -->
+      <div id="ctab-followup" class="ctab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Cài đặt Follow-up tự động (30p / 2h / 4h)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Nhắc khách chưa để lại SĐT theo từng mốc thời gian — không tốn token AI</p>
+          </div>
+          <select id="fu-page-filter" class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+        </div>
+
+        <div id="fu-stages" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+        <div>
+          <button id="btn-save-followup" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+            💾 Lưu cài đặt Follow-up cho Page này
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Conversations & Orders -->
+      <div id="ctab-orders" class="ctab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Hội thoại & Đơn hàng đã chốt</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Lọc theo từng Page hoặc xem gộp toàn bộ</p>
+          </div>
+          <select id="orders-page-filter" class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="all">Tất cả Page</option>
+          </select>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--card-border)] flex items-center justify-between">
+            <h3 class="text-sm font-semibold">Đơn hàng gần đây</h3>
+            <span class="text-xs text-[var(--muted-foreground)]" id="orders-count-label">0 đơn</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+                <tr>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Khách hàng</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">SĐT</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Mã SP</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Địa chỉ</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Page</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Thời gian</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--card-border)] flex items-center justify-between">
+            <h3 class="text-sm font-semibold">Hội thoại đang xử lý</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Bật / tắt AI riêng từng khách</span>
+          </div>
+          <div id="convs-list" class="divide-y divide-[var(--card-border)]"></div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ==================== ADMIN PORTAL ==================== -->
+  <section id="view-admin" class="hidden max-w-7xl mx-auto p-4 sm:p-6 space-y-5 fade-in">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+      <div>
+        <h2 class="text-lg font-bold">🛡️ Trang Quản Trị Hệ Thống (Chỉ Admin thấy)</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Quản lý tài khoản khách, gói Page, kho 100 API Key AI xoay Round-Robin & Sticky Proxy</p>
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto tab-scroll">
+        <button data-atab="customers" class="atab-btn px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] transition">
+          👥 Khách hàng & Gói cước
+        </button>
+        <button data-atab="aipool" class="atab-btn px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] transition">
+          🔑 Kho 100 API Key & Proxy
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Tab: Customers -->
+    <div id="atab-customers" class="atab-panel space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="admin-kpis"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <input id="admin-cust-search" type="text" placeholder="Tìm tài khoản khách..." class="flex-1 min-w-[200px] max-w-sm px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <button id="btn-toggle-add-cust" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+          + Tạo tài khoản khách
+        </button>
+      </div>
+
+      <!-- Create Customer Form -->
+      <div id="add-cust-card" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Cấp tài khoản khách hàng mới (10 giây)</h3>
+          <button id="btn-close-add-cust" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Đóng ✕</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Tên đăng nhập</label>
+            <input id="new-cust-user" type="text" placeholder="VD: savan_shop_02" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Mật khẩu ban đầu</label>
+            <input id="new-cust-pass" type="text" value="123456a@" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Số Page tối đa</label>
+            <input id="new-cust-maxpages" type="number" min="1" max="50" value="3" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Số ngày sử dụng</label>
+            <input id="new-cust-days" type="number" min="1" max="365" value="30" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+        </div>
+        <button id="btn-save-cust" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+          ✅ Tạo tài khoản & Cấp quyền
+        </button>
+      </div>
+
+      <!-- Customers Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+              <tr>
+                <th class="px-4 py-2.5 whitespace-nowrap">Tài khoản</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Page đang dùng</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Tin AI hôm nay</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Còn hạn</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Trạng thái</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-cust-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tab: 100 AI Keys & Sticky Proxy -->
+    <div id="atab-aipool" class="atab-panel hidden space-y-5">
+      <!-- Provider Summary -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="ai-provider-badges"></div>
+
+      <!-- Bulk Import Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">1. Dán hàng loạt API Key AI</h3>
+            <select id="import-key-provider" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+              <option value="google">Google AI Studio</option>
+              <option value="groq">Groq</option>
+              <option value="cerebras">Cerebras</option>
+              <option value="mistral">Mistral / OpenRouter</option>
+            </select>
+          </div>
+          <textarea id="bulk-keys-input" rows="4" placeholder="Dán mỗi dòng 1 API key...&#10;AIzaSy...demo1&#10;AIzaSy...demo2" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+          <button id="btn-import-keys" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+            + Thêm vào Kho AI chung
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">2. Dán Proxy IPv4 tĩnh (Sticky)</h3>
+            <span class="text-xs text-[var(--muted-foreground)]" id="proxy-count-label">15 proxy</span>
+          </div>
+          <textarea id="bulk-proxy-input" rows="4" placeholder="Mỗi dòng 1 proxy (ip:port:user:pass)...&#10;103.112.44.101:8080:user1:pass1&#10;103.112.44.102:8080:user2:pass2" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+          <button id="btn-rebind-sticky" class="px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold hover:opacity-90 transition">
+            🔀 Tự động chia Sticky Proxy (1–2 key/hãng/IP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Round-Robin Simulator & Fallback #101 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold">Kiểm tra xoay Round-Robin xen kẽ hãng</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Mỗi tin nhắn tự động luân phiên qua hãng khác & đi đúng Proxy cố định của key đó</p>
+            </div>
+            <button id="btn-sim-rr" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+              ▶ Chạy thử 5 tin mẫu
+            </button>
+          </div>
+          <div id="rr-log" class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5 text-xs font-mono min-h-[120px]">
+            <div class="text-[var(--muted-foreground)]">Bấm "Chạy thử 5 tin mẫu" để xem hệ thống phân tải tự động...</div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold">🛟 Chốt chặn #101 (Trả phí)</h3>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs">
+              <input id="fallback-active-toggle" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span id="fallback-status-text" class="text-[var(--success)] font-medium">Bật</span>
+            </label>
+          </div>
+          <div class="text-xs space-y-2 bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+            <div class="flex justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">Model:</span>
+              <span class="font-mono font-medium">gemini-2.5-flash-lite</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">Số dư nạp sẵn:</span>
+              <span class="font-semibold text-[var(--success)]">$10.00 (~250kđ)</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">Đã dùng hôm nay:</span>
+              <span class="font-medium">11% lượng tin (giờ cao điểm)</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">API Key:</span>
+              <span class="font-mono">AIza...9Kp2</span>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Chỉ tự động nhảy vào khi các key Free gặp 429/lỗi — đảm bảo 140 Page không bao giờ im lặng.</p>
+        </div>
+      </div>
+
+      <!-- Sticky Binding Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Bảng phân bổ Sticky Proxy (mỗi IP chỉ 1–2 key mỗi hãng)</h3>
+          <span class="text-xs text-[var(--muted-foreground)]" id="sticky-summary-label">Đang hiển thị 15 Proxy</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+              <tr>
+                <th class="px-4 py-2.5 whitespace-nowrap">Proxy IP</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Google</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Groq</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Cerebras</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Mistral/OR</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Tổng key</th>
+                <th class="px-4 py-2.5 whitespace-nowrap">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="sticky-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // ==================== STATE ====================
+  const LAO_FOOTER = "ລົບກວນຂໍເບີໂທ ແລະ ທີ່ຢູ່ຂອງທ່ານແດ່ເດີ້ ເພື່ອທາງຮ້ານຈະໄດ້ຈັດສົ່ງສິນຄ້າໃຫ້ທ່ານໄດ້ຖືກຕ້ອງ ຂອບໃຈຫຼາຍໆເດີ້ ❤️\nມີເກັບປາຍທາງ ແລະ ຟຮີຄ່າສົ່ງເຈົ້າ ( ບໍລິສັດ ຢູນິເທວ, ອານຸສິດ ແລະ ຮຸ່ງອາລຸນ )";
+
+  const state = {
+    role: "customer",
+    ctab: "overview",
+    atab: "customers",
+    maxPages: 5,
+    pendingQrImage: "",
+    editingQrId: null,
+    rrCounter: 0,
+    pages: [
+      {
+        id: "109482716",
+        name: "Shop Lào 01",
+        tokenMasked: "eyJhb...9x2Q",
+        aiEnabled: true,
+        fuEnabled: true,
+        status: "online",
+        todayConvs: 94,
+        todayOrders: 12,
+        lastSync: "3 giây trước",
+        followup: {
+          m30: "ສະບາຍດີເຈົ້າ! ຍັງສົນໃຈສິນຄ້າຢູ່ບໍເຈົ້າ? ທາງຮ້ານມີສົ່ງຟຮີເກັບປາຍທາງເດີ້ ❤️",
+          h2: "ໂປຣໂມຊັ່ນມື້ນີ້ໃກ້ໝົດແລ້ວເຈົ້າ ຝາກເບີໂທ + ທີ່ຢູ່ໄວ້ໄດ້ເລີຍເຈົ້າ!",
+          h4: "ຂໍອະນຸຍາດແຈ້ງເຕືອນຄັ້ງສຸດທ້າຍເດີ້ ຖ້າຕ້ອງການສັ່ງທັກມາໄດ້ຕະຫຼອດເລີຍເຈົ້າ 🙏"
+        }
+      },
+      {
+        id: "118293045",
+        name: "Mỹ Phẩm Vientiane",
+        tokenMasked: "eyJhb...4m7K",
+        aiEnabled: true,
+        fuEnabled: true,
+        status: "online",
+        todayConvs: 68,
+        todayOrders: 9,
+        lastSync: "5 giây trước",
+        followup: {
+          m30: "ສະບາຍດີເຈົ້າ ລູກຄ້າຕ້ອງການເອົາກີ່ກ່ອງດີເຈົ້າ? ມີສົ່ງຟຮີເດີ້!",
+          h2: "ສິນຄ້າຂາຍດີໃກ້ໝົດສະຕັອກແລ້ວເຈົ້າ ລົບກວນຝາກເບີໂທໄວ້ໄດ້ເລີຍເຈົ້າ.",
+          h4: "ຖ້າສົນໃຈສັ່ງຊື້ ຕອບກັບແຊັດນີ້ໄດ້ເລີຍເດີ້ ຂອບໃຈຫຼາຍໆເຈົ້າ ❤️"
+        }
+      },
+      {
+        id: "102938471",
+        name: "Gia Dụng Savannakhet",
+        tokenMasked: "eyJhb...8p1R",
+        aiEnabled: false,
+        fuEnabled: true,
+        status: "paused",
+        todayConvs: 41,
+        todayOrders: 5,
+        lastSync: "12 giây trước",
+        followup: {
+          m30: "ຍັງສົນໃຈໂປຣຢູ່ບໍເຈົ້າ? ມີເກັບປາຍທາງບໍ່ຕ້ອງໂອນກ່ອນເຈົ້າ.",
+          h2: "ຮ້ານຈັດສົ່ງທຸກມື້ຜ່ານ ອານຸສິດ, ຮຸ່ງອາລຸນ ແລະ ຢູນິເທວ ເດີ້!",
+          h4: "ຂອບໃຈທີ່ສົນໃຈສິນຄ້າທາງຮ້ານເຈົ້າ ຕ້ອງການສອບຖາມເພີ່ມທັກໄດ້ເລີຍ."
+        }
+      }
+    ],
+    quickReplies: [
+      {
+        id: "qr1",
+        pageId: "109482716",
+        code: "V40",
+        name: "Đèn pha LED 24V siêu sáng",
+        price: "135,000 ກີບ",
+        content: "🔥 ໂປຣພິເສດ V40:\n• 1 ຄູ່: 135,000 ກີບ\n• 2 ຄູ່: 245,000 ກີບ (ສົ່ງຟຮີ)\n" + LAO_FOOTER,
+        image: ""
+      },
+      {
+        id: "qr2",
+        pageId: "109482716",
+        code: "D161",
+        name: "Bộ dụng cụ sửa chữa đa năng",
+        price: "189,000 ກີບ",
+        content: "✨ ຊຸດ D161 ຄຸນນະພາບສູງ:\n• 1 ຊຸດ: 189,000 ກີບ\n• 2 ຊຸດ: 350,000 ກີບ\n" + LAO_FOOTER,
+        image: ""
+      },
+      {
+        id: "qr3",
+        pageId: "118293045",
+        code: "HV03357",
+        name: "Kem dưỡng ẩm collagen",
+        price: "99,000 ກີບ",
+        content: "💖 ໂປຣ HV03357:\n• ຊື້ 1 ແຖມ 1: 99,000 ກີບ\n" + LAO_FOOTER,
+        image: ""
+      },
+      {
+        id: "qr4",
+        pageId: "102938471",
+        code: "T151",
+        name: "Ấm siêu tốc inox 304",
+        price: "120,000 ກີບ",
+        content: "⚡ ກາຕົ້ມນ້ຳ T151 ປອດໄພ ທົນທານ:\n• ລາຄາ: 120,000 ກີບ\n" + LAO_FOOTER,
+        image: ""
+      }
+    ],
+    orders: [
+      { id: "o1", customer: "Somsack Vongsa", phone: "020 5512 8891", code: "V40", address: "Vientiane, Xaysettha", pageId: "109482716", time: "10:42" },
+      { id: "o2", customer: "Noy Keomany", phone: "020 9981 3340", code: "D161", address: "Luang Prabang", pageId: "109482716", time: "10:15" },
+      { id: "o3", customer: "Khamla Phom", phone: "020 7742 1198", code: "HV03357", address: "Pakse, Champasak", pageId: "118293045", time: "09:58" },
+      { id: "o4", customer: "Bouasone Lee", phone: "020 5890 6621", code: "V40", address: "Savannakhet", pageId: "109482716", time: "09:31" },
+      { id: "o5", customer: "Chansamone S.", phone: "020 9123 4407", code: "T151", address: "Vientiane, Chanthabuly", pageId: "102938471", time: "08:47" }
+    ],
+    conversations: [
+      { id: "c1", customer: "Sisalath Seng", pageId: "109482716", lastMsg: "ເອົາ 2 ຄູ່ ມີສີຂາວບໍ?", tag: "V40", aiOn: true, updated: "1 phút trước" },
+      { id: "c2", customer: "Phonepaseuth D.", pageId: "118293045", lastMsg: "ສົ່ງມາຮຸ່ງອາລຸນໄດ້ບໍເຈົ້າ?", tag: "HV03357", aiOn: true, updated: "3 phút trước" },
+      { id: "c3", customer: "Vilayphone K.", pageId: "102938471", lastMsg: "ຂໍຖາມລາຄາສົ່ງແນ່ເຈົ້າ", tag: "T151", aiOn: false, updated: "7 phút trước" }
+    ],
+    customers: [
+      { id: "u1", username: "shop_laos_01", usedPages: 3, maxPages: 5, aiToday: 412, daysLeft: 26, active: true },
+      { id: "u2", username: "vientiane_store", usedPages: 8, maxPages: 10, aiToday: 1120, daysLeft: 18, active: true },
+      { id: "u3", username: "pakse_mart", usedPages: 4, maxPages: 5, aiToday: 590, daysLeft: 5, active: true },
+      { id: "u4", username: "luang_shop", usedPages: 2, maxPages: 3, aiToday: 0, daysLeft: 0, active: false }
+    ],
+    aiPool: {
+      google: 30,
+      groq: 30,
+      cerebras: 20,
+      mistral: 20
+    },
+    proxies: Array.from({ length: 15 }, (_, i) => `103.112.44.${101 + i}:8080`),
+    stickyBindings: [],
+    fallbackActive: true
+  };
+
+  // ==================== HELPERS ====================
+  function showToast(msg, type = "success") {
+    const wrap = document.getElementById("toast-container");
+    const el = document.createElement("div");
+    const borderColor = type === "error"
+      ? "border-[var(--error)]"
+      : type === "warning"
+        ? "border-[var(--warning)]"
+        : "border-[var(--success)]";
+    const icon = type === "error" ? "❌" : type === "warning" ? "⚠️" : "✅";
+    el.className = `pointer-events-auto bg-[var(--card)] border ${borderColor} text-[var(--foreground)] px-3.5 py-2.5 rounded-xl text-xs shadow-lg flex items-center gap-2 fade-in`;
+    el.innerHTML = `<span>${icon}</span><span>${escapeHtml(msg)}</span>`;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transition = "opacity 0.25s";
+      setTimeout(() => el.remove(), 260);
+    }, 3000);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function pageNameById(pid) {
+    const p = state.pages.find(x => x.id === pid);
+    return p ? p.name : pid;
+  }
+
+  function computeStickyBindings() {
+    const pCount = Math.max(1, state.proxies.length);
+    const bindings = state.proxies.map(ip => ({
+      ip,
+      google: 0,
+      groq: 0,
+      cerebras: 0,
+      mistral: 0
+    }));
+    ["google", "groq", "cerebras", "mistral"].forEach(prov => {
+      const total = state.aiPool[prov] || 0;
+      for (let i = 0; i < total; i++) {
+        bindings[i % pCount][prov]++;
+      }
+    });
+    state.stickyBindings = bindings;
+  }
+
+  function syncPageSelects() {
+    const selects = [
+      { id: "overview-page-filter", includeAll: true },
+      { id: "orders-page-filter", includeAll: true },
+      { id: "qr-page-filter", includeAll: false },
+      { id: "fu-page-filter", includeAll: false }
+    ];
+    selects.forEach(({ id, includeAll }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = el.value;
+      el.innerHTML = "";
+      if (includeAll) {
+        const opt = document.createElement("option");
+        opt.value = "all";
+        opt.textContent = `Tất cả ${state.pages.length} Page`;
+        el.appendChild(opt);
+      }
+      state.pages.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.name} (${p.id})`;
+        el.appendChild(opt);
+      });
+      if ([...el.options].some(o => o.value === prev)) {
+        el.value = prev;
+      }
+    });
+  }
+
+  // ==================== NAVIGATION ====================
+  function setRole(role) {
+    state.role = role;
+    ["login", "customer", "admin"].forEach(r => {
+      document.getElementById(`view-${r}`).classList.toggle("hidden", r !== role);
+    });
+    document.querySelectorAll(".role-btn").forEach(btn => {
+      const active = btn.dataset.role === role;
+      btn.className = active
+        ? "role-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "role-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition";
+    });
+    if (role === "customer") {
+      syncPageSelects();
+      setCustomerTab(state.ctab);
+    } else if (role === "admin") {
+      setAdminTab(state.atab);
+    }
+  }
+
+  function setCustomerTab(tab) {
+    state.ctab = tab;
+    document.querySelectorAll(".ctab-panel").forEach(p => p.classList.add("hidden"));
+    document.getElementById(`ctab-${tab}`).classList.remove("hidden");
+    document.querySelectorAll(".ctab-btn").forEach(btn => {
+      const active = btn.dataset.ctab === tab;
+      btn.className = active
+        ? "ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-left bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left text-[var(--muted-foreground)] hover:bg-[var(--content)] hover:text-[var(--foreground)] transition";
+    });
+    renderCustomerView();
+  }
+
+  function setAdminTab(tab) {
+    state.atab = tab;
+    document.querySelectorAll(".atab-panel").forEach(p => p.classList.add("hidden"));
+    document.getElementById(`atab-${tab}`).classList.remove("hidden");
+    document.querySelectorAll(".atab-btn").forEach(btn => {
+      const active = btn.dataset.atab === tab;
+      btn.className = active
+        ? "atab-btn px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "atab-btn px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] transition";
+    });
+    renderAdminView();
+  }
+
+  // ==================== RENDER CUSTOMER ====================
+  function renderCustomerView() {
+    if (state.ctab === "overview") renderOverview();
+    if (state.ctab === "pages") renderPages();
+    if (state.ctab === "replies") renderQuickReplies();
+    if (state.ctab === "followup") renderFollowup();
+    if (state.ctab === "orders") renderOrdersAndConvs();
+  }
+
+  function renderOverview() {
+    const filter = document.getElementById("overview-page-filter").value || "all";
+    const list = filter === "all" ? state.pages : state.pages.filter(p => p.id === filter);
+    const activeCount = list.filter(p => p.aiEnabled).length;
+    const convTotal = list.reduce((s, p) => s + p.todayConvs, 0);
+    const orderTotal = list.reduce((s, p) => s + p.todayOrders, 0);
+    const rate = convTotal ? ((orderTotal / convTotal) * 100).toFixed(1) : "0.0";
+
+    document.getElementById("overview-kpis").innerHTML = [
+      { label: "Page đang bật AI", value: `${activeCount} / ${list.length}`, sub: `Gói tối đa ${state.maxPages} Page`, color: "text-[var(--primary)]" },
+      { label: "Hội thoại hôm nay", value: convTotal, sub: "Polling thông minh", color: "text-[var(--foreground)]" },
+      { label: "Đã chốt đơn", value: orderTotal, sub: "Xin đủ SĐT + Địa chỉ", color: "text-[var(--success)]" },
+      { label: "Tỷ lệ chốt đơn", value: `${rate}%`, sub: "Trên tổng hội thoại", color: "text-[var(--accent)]" }
+    ].map(k => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
+        <div class="text-2xl font-bold ${k.color}">${k.value}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">${k.sub}</div>
+      </div>
+    `).join("");
+
+    // Product Bar Chart
+    const codeCounts = {};
+    const filteredOrders = filter === "all" ? state.orders : state.orders.filter(o => o.pageId === filter);
+    filteredOrders.forEach(o => { codeCounts[o.code] = (codeCounts[o.code] || 0) + 1; });
+    const sampleExtra = filter === "all" ? { V40: 9, D161: 6, HV03357: 5, T151: 3 } : {};
+    Object.entries(sampleExtra).forEach(([k, v]) => { codeCounts[k] = (codeCounts[k] || 0) + v; });
+    const entries = Object.entries(codeCounts).sort((a, b) => b[1] - a[1]);
+    const maxVal = Math.max(1, ...entries.map(e => e[1]));
+    const totalChart = entries.reduce((s, e) => s + e[1], 0);
+    document.getElementById("chart-total-label").textContent = `${totalChart} đơn`;
+    const barVars = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)"];
+    document.getElementById("overview-chart").innerHTML = entries.length
+      ? entries.map(([code, count], idx) => {
+          const pct = Math.round((count / maxVal) * 100);
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">${escapeHtml(code)}</span>
+                <span class="text-[var(--muted-foreground)]">${count} đơn</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${barVars[idx % barVars.length]}"></div>
+              </div>
+            </div>
+          `;
+        }).join("")
+      : `<div class="text-xs text-[var(--muted-foreground)]">Chưa có đơn hàng cho Page này.</div>`;
+
+    document.getElementById("overview-quick-toggles").innerHTML = state.pages.map(p => `
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span class="truncate font-medium">${escapeHtml(p.name)}</span>
+        <button data-toggle-ai="${p.id}" class="px-2.5 py-1 rounded-full border border-[var(--border)] font-medium transition ${p.aiEnabled ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--muted-foreground)]"}">
+          ${p.aiEnabled ? "AI: Bật" : "AI: Tắt"}
+        </button>
+      </div>
+    `).join("");
+
+    document.querySelectorAll("[data-toggle-ai]").forEach(btn => {
+      btn.onclick = () => {
+        const p = state.pages.find(x => x.id === btn.dataset.toggleAi);
+        if (!p) return;
+        p.aiEnabled = !p.aiEnabled;
+        p.status = p.aiEnabled ? "online" : "paused";
+        showToast(`${p.aiEnabled ? "Đã bật" : "Đã tạm dừng"} AI cho ${p.name}`);
+        renderOverview();
+      };
+    });
+  }
+
+  function renderPages() {
+    document.getElementById("page-quota-text").textContent = `${state.pages.length} / ${state.maxPages} Page`;
+    document.getElementById("sidebar-plan-limit").textContent = state.maxPages;
+    const pct = Math.min(100, Math.round((state.pages.length / state.maxPages) * 100));
+    document.getElementById("page-quota-bar").style.width = `${pct}%`;
+
+    document.getElementById("pages-list").innerHTML = state.pages.map(p => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-semibold text-sm truncate">${escapeHtml(p.name)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-mono">Page ID: ${escapeHtml(p.id)}</div>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] shrink-0 ${p.aiEnabled ? "text-[var(--success)]" : "text-[var(--warning)]"}">
+            ${p.aiEnabled ? "● Đang chạy" : "⏸ Tạm dừng"}
+          </span>
+        </div>
+
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[var(--muted-foreground)]">Token (đã mã hóa):</span>
+          <span class="font-mono">${escapeHtml(p.tokenMasked)}</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">Đồng bộ: ${p.lastSync} • ${p.todayOrders} đơn hôm nay</span>
+          <div class="flex items-center gap-1.5">
+            <button data-p-ai="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] transition ${p.aiEnabled ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"}">
+              AI ${p.aiEnabled ? "Bật" : "Tắt"}
+            </button>
+            <button data-p-fu="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] transition ${p.fuEnabled ? "bg-[var(--secondary)] text-[var(--success)]" : "bg-[var(--content)] text-[var(--muted-foreground)]"}">
+              FU ${p.fuEnabled ? "Bật" : "Tắt"}
+            </button>
+            <button data-p-del="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)] transition">
+              Xóa
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll("[data-p-ai]").forEach(btn => {
+      btn.onclick = () => {
+        const p = state.pages.find(x => x.id === btn.dataset.pAi);
+        if (!p) return;
+        p.aiEnabled = !p.aiEnabled;
+        p.status = p.aiEnabled ? "online" : "paused";
+        showToast(`${p.aiEnabled ? "Đã bật" : "Đã tắt"} AI trên ${p.name}`);
+        renderPages();
+      };
+    });
+    document.querySelectorAll("[data-p-fu]").forEach(btn => {
+      btn.onclick = () => {
+        const p = state.pages.find(x => x.id === btn.dataset.pFu);
+        if (!p) return;
+        p.fuEnabled = !p.fuEnabled;
+        showToast(`${p.fuEnabled ? "Đã bật" : "Đã tắt"} Follow-up trên ${p.name}`);
+        renderPages();
+      };
+    });
+    document.querySelectorAll("[data-p-del]").forEach(btn => {
+      btn.onclick = () => {
+        if (state.pages.length <= 1) {
+          showToast("Cần giữ tối thiểu 1 Page trong demo.", "warning");
+          return;
+        }
+        const removed = state.pages.find(x => x.id === btn.dataset.pDel);
+        state.pages = state.pages.filter(x => x.id !== btn.dataset.pDel);
+        syncPageSelects();
+        showToast(`Đã xóa Page ${removed ? removed.name : ""}`);
+        renderPages();
+      };
+    });
+  }
+
+  function renderQuickReplies() {
+    const pid = document.getElementById("qr-page-filter").value || (state.pages[0] && state.pages[0].id);
+    const q = (document.getElementById("qr-search").value || "").trim().toLowerCase();
+    const items = state.quickReplies.filter(item =>
+      item.pageId === pid &&
+      (!q || item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.content.toLowerCase().includes(q))
+    );
+
+    const wrap = document.getElementById("qr-list");
+    if (!items.length) {
+      wrap.innerHTML = `<div class="md:col-span-2 xl:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">Chưa có mã sản phẩm nào cho Page này. Bấm <strong>+ Thêm mã sản phẩm</strong> hoặc <strong>Import Excel</strong> để nạp ngay!</div>`;
+      return;
+    }
+
+    wrap.innerHTML = items.map(item => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-start gap-3">
+          ${item.image
+            ? `<img src="${item.image}" alt="${escapeHtml(item.code)}" class="w-14 h-14 rounded-lg object-cover border border-[var(--border)] shrink-0" />`
+            : `<div class="w-14 h-14 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-center text-xs font-bold text-[var(--primary)] shrink-0">${escapeHtml(item.code)}</div>`
+          }
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono font-semibold text-[var(--primary)]">${escapeHtml(item.code)}</span>
+              <span class="text-xs font-semibold text-[var(--success)]">${escapeHtml(item.price)}</span>
+            </div>
+            <div class="text-sm font-medium mt-1 truncate">${escapeHtml(item.name)}</div>
+          </div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 text-xs whitespace-pre-line text-[var(--muted-foreground)] line-clamp-4">${escapeHtml(item.content)}</div>
+        <div class="mt-auto flex items-center justify-end gap-2 text-xs">
+          <button data-qr-edit="${item.id}" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">Sửa</button>
+          <button data-qr-del="${item.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)]">Xóa</button>
+        </div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll("[data-qr-edit]").forEach(btn => {
+      btn.onclick = () => {
+        const item = state.quickReplies.find(x => x.id === btn.dataset.qrEdit);
+        if (!item) return;
+        state.editingQrId = item.id;
+        state.pendingQrImage = item.image || "";
+        document.getElementById("qr-form-title").textContent = `Sửa mã ${item.code}`;
+        document.getElementById("qr-code").value = item.code;
+        document.getElementById("qr-name").value = item.name;
+        document.getElementById("qr-price").value = item.price;
+        document.getElementById("qr-content").value = item.content;
+        const previewWrap = document.getElementById("qr-image-preview-wrap");
+        if (item.image) {
+          document.getElementById("qr-image-preview").src = item.image;
+          previewWrap.classList.remove("hidden");
+          previewWrap.classList.add("flex");
+        } else {
+          previewWrap.classList.add("hidden");
+          previewWrap.classList.remove("flex");
+        }
+        document.getElementById("add-qr-card").classList.remove("hidden");
+      };
+    });
+
+    document.querySelectorAll("[data-qr-del]").forEach(btn => {
+      btn.onclick = () => {
+        state.quickReplies = state.quickReplies.filter(x => x.id !== btn.dataset.qrDel);
+        showToast("Đã xóa câu trả lời nhanh.");
+        renderQuickReplies();
+      };
+    });
+  }
+
+  function renderFollowup() {
+    const pid = document.getElementById("fu-page-filter").value || (state.pages[0] && state.pages[0].id);
+    const p = state.pages.find(x => x.id === pid);
+    if (!p) return;
+    const stages = [
+      { key: "m30", title: "Mốc 1 — Sau 30 phút", badge: "Tỷ lệ phản hồi cao" },
+      { key: "h2", title: "Mốc 2 — Sau 2 giờ", badge: "Nhắc ưu đãi" },
+      { key: "h4", title: "Mốc 3 — Sau 4 giờ", badge: "Chốt lần cuối" }
+    ];
+    document.getElementById("fu-stages").innerHTML = stages.map(s => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">${s.title}</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">${s.badge}</span>
+        </div>
+        <textarea data-fu-key="${s.key}" rows="4" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">${escapeHtml(p.followup[s.key])}</textarea>
+        <div class="text-xs text-[var(--muted-foreground)]">📷 Ảnh kèm theo: <span class="text-[var(--primary)]">followup_${s.key}.jpg</span> (tùy chọn tải ảnh riêng)</div>
+      </div>
+    `).join("");
+  }
+
+  function renderOrdersAndConvs() {
+    const filter = document.getElementById("orders-page-filter").value || "all";
+    const orders = filter === "all" ? state.orders : state.orders.filter(o => o.pageId === filter);
+    const convs = filter === "all" ? state.conversations : state.conversations.filter(c => c.pageId === filter);
+
+    document.getElementById("orders-count-label").textContent = `${orders.length} đơn`;
+    document.getElementById("orders-table-body").innerHTML = orders.map(o => `
+      <tr class="hover:bg-[var(--content)] transition">
+        <td class="px-4 py-2.5 font-medium whitespace-nowrap">${escapeHtml(o.customer)}</td>
+        <td class="px-4 py-2.5 font-mono whitespace-nowrap">${escapeHtml(o.phone)}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono text-[var(--primary)]">${escapeHtml(o.code)}</span></td>
+        <td class="px-4 py-2.5 text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(o.address)}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap">${escapeHtml(pageNameById(o.pageId))}</td>
+        <td class="px-4 py-2.5 text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(o.time)}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("convs-list").innerHTML = convs.map(c => `
+      <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0 space-y-0.5">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-semibold text-[var(--foreground)]">${escapeHtml(c.customer)}</span>
+            <span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono text-[var(--primary)]">${escapeHtml(c.tag)}</span>
+            <span class="text-[var(--muted-foreground)]">• ${escapeHtml(pageNameById(c.pageId))}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">"${escapeHtml(c.lastMsg)}" (${escapeHtml(c.updated)})</div>
+        </div>
+        <button data-conv-toggle="${c.id}" class="px-3 py-1 rounded-full text-xs border border-[var(--border)] font-medium transition ${c.aiOn ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--warning)]"}">
+          ${c.aiOn ? "AI đang trả lời" : "Đã tạm dừng AI"}
+        </button>
+      </div>
+    `).join("");
+
+    document.querySelectorAll("[data-conv-toggle]").forEach(btn => {
+      btn.onclick = () => {
+        const c = state.conversations.find(x => x.id === btn.dataset.convToggle);
+        if (!c) return;
+        c.aiOn = !c.aiOn;
+        showToast(`${c.aiOn ? "Tiếp tục" : "Tạm dừng"} AI cho khách ${c.customer}`);
+        renderOrdersAndConvs();
+      };
+    });
+  }
+
+  // ==================== RENDER ADMIN ====================
+  function renderAdminView() {
+    if (state.atab === "customers") renderAdminCustomers();
+    if (state.atab === "aipool") renderAdminAiPool();
+  }
+
+  function renderAdminCustomers() {
+    const q = (document.getElementById("admin-cust-search").value || "").trim().toLowerCase();
+    const totalUsed = 123 + state.customers.reduce((s, c) => s + c.usedPages, 0);
+    const totalFreeKeys = state.aiPool.google + state.aiPool.groq + state.aiPool.cerebras + state.aiPool.mistral;
+
+    document.getElementById("admin-kpis").innerHTML = [
+      { label: "Tài khoản khách", value: 48 + state.customers.length, sub: "Quản lý tập trung", color: "text-[var(--foreground)]" },
+      { label: "Page đang chạy", value: `${totalUsed} / 200`, sub: "VPS 8C / 16G / 60G", color: "text-[var(--primary)]" },
+      { label: "Kho API Free", value: `${totalFreeKeys} key`, sub: `${state.proxies.length} Sticky Proxy`, color: "text-[var(--accent)]" },
+      { label: "Tỷ lệ Free gánh", value: "89%", sub: "Chốt chặn #101 sẵn sàng", color: "text-[var(--success)]" }
+    ].map(k => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
+        <div class="text-2xl font-bold ${k.color}">${k.value}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">${k.sub}</div>
+      </div>
+    `).join("");
+
+    const list = state.customers.filter(c => !q || c.username.toLowerCase().includes(q));
+    document.getElementById("admin-cust-tbody").innerHTML = list.map(c => `
+      <tr class="hover:bg-[var(--content)] transition">
+        <td class="px-4 py-2.5 font-semibold font-mono whitespace-nowrap">${escapeHtml(c.username)}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap">${c.usedPages} / ${c.maxPages} Page</td>
+        <td class="px-4 py-2.5 whitespace-nowrap">${c.aiToday} tin</td>
+        <td class="px-4 py-2.5 whitespace-nowrap ${c.daysLeft <= 5 ? "text-[var(--warning)] font-semibold" : ""}">${c.daysLeft} ngày</td>
+        <td class="px-4 py-2.5 whitespace-nowrap">
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)] ${c.active && c.daysLeft > 0 ? "text-[var(--success)]" : "text-[var(--error)]"}">
+            ${c.active && c.daysLeft > 0 ? "Hoạt động" : "Tạm khóa"}
+          </span>
+        </td>
+        <td class="px-4 py-2.5 whitespace-nowrap">
+          <div class="flex items-center gap-1.5">
+            <button data-c-renew="${c.id}" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">+30 ngày</button>
+            <button data-c-lock="${c.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] ${c.active ? "text-[var(--error)]" : "text-[var(--success)]"} hover:bg-[var(--content)]">
+              ${c.active ? "Khóa" : "Mở"}
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+
+    document.querySelectorAll("[data-c-renew]").forEach(btn => {
+      btn.onclick = () => {
+        const c = state.customers.find(x => x.id === btn.dataset.cRenew);
+        if (!c) return;
+        c.daysLeft += 30;
+        c.active = true;
+        showToast(`Đã gia hạn +30 ngày cho ${c.username} (còn ${c.daysLeft} ngày).`);
+        renderAdminCustomers();
+      };
+    });
+    document.querySelectorAll("[data-c-lock]").forEach(btn => {
+      btn.onclick = () => {
+        const c = state.customers.find(x => x.id === btn.dataset.cLock);
+        if (!c) return;
+        c.active = !c.active;
+        showToast(`${c.active ? "Đã mở khóa" : "Đã khóa"} tài khoản ${c.username}.`);
+        renderAdminCustomers();
+      };
+    });
+  }
+
+  function renderAdminAiPool() {
+    computeStickyBindings();
+    const badges = [
+      { label: "Google AI Studio", val: state.aiPool.google, color: "text-[var(--primary)]" },
+      { label: "Groq", val: state.aiPool.groq, color: "text-[var(--success)]" },
+      { label: "Cerebras", val: state.aiPool.cerebras, color: "text-[var(--accent)]" },
+      { label: "Mistral / OR", val: state.aiPool.mistral, color: "text-[var(--warning)]" },
+      { label: "Proxy tĩnh", val: state.proxies.length, color: "text-[var(--foreground)]" },
+      { label: "Chốt chặn #101", val: state.fallbackActive ? "Sẵn sàng" : "Đang tắt", color: state.fallbackActive ? "text-[var(--success)]" : "text-[var(--error)]" }
+    ];
+    document.getElementById("ai-provider-badges").innerHTML = badges.map(b => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-0.5">
+        <div class="text-xs text-[var(--muted-foreground)] truncate">${b.label}</div>
+        <div class="text-lg font-bold ${b.color}">${b.val}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("proxy-count-label").textContent = `${state.proxies.length} proxy`;
+    document.getElementById("sticky-summary-label").textContent = `Đang phân bổ tự động trên ${state.proxies.length} Proxy`;
+    document.getElementById("sticky-table-body").innerHTML = state.stickyBindings.map((b, i) => {
+      const sum = b.google + b.groq + b.cerebras + b.mistral;
+      return `
+        <tr class="hover:bg-[var(--content)] transition">
+          <td class="px-4 py-2 font-mono whitespace-nowrap">Proxy #${i + 1} (${escapeHtml(b.ip)})</td>
+          <td class="px-4 py-2 whitespace-nowrap">${b.google} key</td>
+          <td class="px-4 py-2 whitespace-nowrap">${b.groq} key</td>
+          <td class="px-4 py-2 whitespace-nowrap">${b.cerebras} key</td>
+          <td class="px-4 py-2 whitespace-nowrap">${b.mistral} key</td>
+          <td class="px-4 py-2 font-semibold whitespace-nowrap">${sum} key</td>
+          <td class="px-4 py-2 whitespace-nowrap"><span class="text-[var(--success)]">● Khóa cứng (Sticky)</span></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // ==================== EVENT BINDINGS ====================
+  document.querySelectorAll(".role-btn").forEach(btn => {
+    btn.onclick = () => setRole(btn.dataset.role);
+  });
+  document.querySelectorAll(".ctab-btn").forEach(btn => {
+    btn.onclick = () => setCustomerTab(btn.dataset.ctab);
+  });
+  document.querySelectorAll(".atab-btn").forEach(btn => {
+    btn.onclick = () => setAdminTab(btn.dataset.atab);
+  });
+
+  // Login events
+  document.getElementById("login-form").onsubmit = e => {
+    e.preventDefault();
+    const u = document.getElementById("login-user").value.trim().toLowerCase();
+    if (u === "admin") {
+      setRole("admin");
+      showToast("Đăng nhập thành công với quyền Admin.");
+    } else {
+      setRole("customer");
+      showToast(`Chào mừng ${u || "shop_laos_01"} đăng nhập!`);
+    }
+  };
+  document.getElementById("btn-demo-customer").onclick = () => {
+    setRole("customer");
+    showToast("Đang xem giao diện Khách hàng (shop_laos_01).");
+  };
+  document.getElementById("btn-demo-admin").onclick = () => {
+    setRole("admin");
+    showToast("Đang xem giao diện Admin quản lý 140 Page.");
+  };
+
+  // Filters
+  document.getElementById("overview-page-filter").onchange = renderOverview;
+  document.getElementById("qr-page-filter").onchange = renderQuickReplies;
+  document.getElementById("qr-search").oninput = renderQuickReplies;
+  document.getElementById("fu-page-filter").onchange = renderFollowup;
+  document.getElementById("orders-page-filter").onchange = renderOrdersAndConvs;
+  document.getElementById("admin-cust-search").oninput = renderAdminCustomers;
+
+  // Add Page
+  document.getElementById("btn-toggle-add-page").onclick = () => {
+    if (state.pages.length >= state.maxPages) {
+      showToast(`Gói của bạn tối đa ${state.maxPages} Page. Liên hệ Admin để nâng gói.`, "warning");
+      return;
+    }
+    document.getElementById("test-conn-result").classList.add("hidden");
+    document.getElementById("add-page-card").classList.toggle("hidden");
+  };
+  document.getElementById("btn-close-add-page").onclick = () => {
+    document.getElementById("add-page-card").classList.add("hidden");
+  };
+  document.getElementById("btn-test-page-conn").onclick = () => {
+    const name = document.getElementById("new-page-name").value.trim();
+    const id = document.getElementById("new-page-id").value.trim();
+    const tok = document.getElementById("new-page-token").value.trim();
+    const box = document.getElementById("test-conn-result");
+    box.classList.remove("hidden");
+    if (!id || !tok) {
+      box.className = "text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--error)] text-[var(--error)]";
+      box.textContent = "Vui lòng nhập đầy đủ Page ID và Pancake Access Token trước khi kiểm tra.";
+      return;
+    }
+    box.className = "text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--success)] text-[var(--success)]";
+    box.textContent = `✅ Kết nối Pancake thành công! Tìm thấy Page "${name || "Page #" + id}" (ID: ${id}) • Độ trễ 84ms • Sẵn sàng chạy Bot.`;
+  };
+  document.getElementById("btn-save-new-page").onclick = () => {
+    if (state.pages.length >= state.maxPages) {
+      showToast(`Đã đạt giới hạn ${state.maxPages} Page.`, "warning");
+      return;
+    }
+    const name = document.getElementById("new-page-name").value.trim();
+    const id = document.getElementById("new-page-id").value.trim();
+    const tok = document.getElementById("new-page-token").value.trim();
+    if (!name || !id || !tok) {
+      showToast("Vui lòng nhập Tên Page, Page ID và Token.", "error");
+      return;
+    }
+    const masked = tok.length >= 10 ? `${tok.slice(0, 5)}...${tok.slice(-4)}` : "****";
+    state.pages.push({
+      id,
+      name,
+      tokenMasked: masked,
+      aiEnabled: true,
+      fuEnabled: true,
+      status: "online",
+      todayConvs: 0,
+      todayOrders: 0,
+      lastSync: "vừa xong",
+      followup: {
+        m30: "ສະບາຍດີເຈົ້າ! ຍັງສົນໃຈສິນຄ້າຢູ່ບໍເຈົ້າ?",
+        h2: "ມີເກັບປາຍທາງ ແລະ ຟຮີຄ່າສົ່ງເດີ້!",
+        h4: "ຕ້ອງການສັ່ງທັກມາໄດ້ຕະຫຼອດເຈົ້າ ❤️"
+      }
+    });
+    document.getElementById("new-page-name").value = "";
+    document.getElementById("new-page-id").value = "";
+    document.getElementById("new-page-token").value = "";
+    document.getElementById("add-page-card").classList.add("hidden");
+    syncPageSelects();
+    showToast(`Đã thêm và bật bot cho Page "${name}"!`);
+    renderPages();
+  };
+
+  // Quick Replies
+  document.getElementById("btn-toggle-add-qr").onclick = () => {
+    state.editingQrId = null;
+    state.pendingQrImage = "";
+    document.getElementById("qr-form-title").textContent = "Thêm mã & câu trả lời nhanh";
+    document.getElementById("qr-code").value = "";
+    document.getElementById("qr-name").value = "";
+    document.getElementById("qr-price").value = "";
+    document.getElementById("qr-content").value = "";
+    const pw = document.getElementById("qr-image-preview-wrap");
+    pw.classList.add("hidden");
+    pw.classList.remove("flex");
+    document.getElementById("add-qr-card").classList.toggle("hidden");
+  };
+  document.getElementById("btn-close-add-qr").onclick = () => {
+    document.getElementById("add-qr-card").classList.add("hidden");
+  };
+  document.getElementById("btn-insert-lao-footer").onclick = () => {
+    const ta = document.getElementById("qr-content");
+    if (!ta.value.includes("ລົບກວນຂໍເບີໂທ")) {
+      ta.value = (ta.value.trim() ? ta.value.trim() + "\n" : "") + LAO_FOOTER;
+    }
+    showToast("Đã chèn mẫu xin SĐT/địa chỉ tiếng Lào.");
+  };
+  document.getElementById("qr-image-input").onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      state.pendingQrImage = ev.target.result;
+      document.getElementById("qr-image-preview").src = state.pendingQrImage;
+      const pw = document.getElementById("qr-image-preview-wrap");
+      pw.classList.remove("hidden");
+      pw.classList.add("flex");
+      showToast("Đã tải ảnh xem trước.");
+    };
+    reader.readAsDataURL(file);
+  };
+  document.getElementById("btn-save-qr").onclick = () => {
+    const pid = document.getElementById("qr-page-filter").value;
+    const code = document.getElementById("qr-code").value.trim().toUpperCase();
+    const name = document.getElementById("qr-name").value.trim();
+    const price = document.getElementById("qr-price").value.trim() || "Liên hệ";
+    const content = document.getElementById("qr-content").value.trim();
+    if (!code || !content) {
+      showToast("Vui lòng nhập Mã sản phẩm và Nội dung câu trả lời nhanh.", "error");
+      return;
+    }
+    if (state.editingQrId) {
+      const item = state.quickReplies.find(x => x.id === state.editingQrId);
+      if (item) {
+        item.code = code;
+        item.name = name || code;
+        item.price = price;
+        item.content = content;
+        item.image = state.pendingQrImage || item.image;
+      }
+      showToast(`Đã cập nhật mã ${code}.`);
+    } else {
+      state.quickReplies.unshift({
+        id: "qr_" + Date.now(),
+        pageId: pid,
+        code,
+        name: name || code,
+        price,
+        content,
+        image: state.pendingQrImage
+      });
+      showToast(`Đã thêm mã ${code} vào ${pageNameById(pid)}!`);
+    }
+    document.getElementById("add-qr-card").classList.add("hidden");
+    renderQuickReplies();
+  };
+  document.getElementById("btn-import-excel").onclick = () => {
+    const pid = document.getElementById("qr-page-filter").value;
+    state.quickReplies.unshift(
+      {
+        id: "qr_ex1_" + Date.now(),
+        pageId: pid,
+        code: "K202",
+        name: "Bình giữ nhiệt 1.2L (Import)",
+        price: "115,000 ກີບ",
+        content: "🧊 ໂປຣ K202 ເກັບຄວາມເຢັນ 24 ຊົ່ວໂມງ: 115,000 ກີບ\n" + LAO_FOOTER,
+        image: ""
+      },
+      {
+        id: "qr_ex2_" + Date.now(),
+        pageId: pid,
+        code: "M88",
+        name: "Quạt tích điện gấp gọn (Import)",
+        price: "149,000 ກີບ",
+        content: "💨 ພັດລົມ M88 ແບັດອຶດ ສາກໄຟໄດ້: 149,000 ກີບ\n" + LAO_FOOTER,
+        image: ""
+      }
+    );
+    showToast(`Đã mô phỏng Import Excel: +2 mã (K202, M88) vào ${pageNameById(pid)}.`);
+    renderQuickReplies();
+  };
+
+  // Follow-up save
+  document.getElementById("btn-save-followup").onclick = () => {
+    const pid = document.getElementById("fu-page-filter").value;
+    const p = state.pages.find(x => x.id === pid);
+    if (!p) return;
+    document.querySelectorAll("[data-fu-key]").forEach(ta => {
+      p.followup[ta.dataset.fuKey] = ta.value;
+    });
+    showToast(`Đã lưu Follow-up 30p / 2h / 4h cho ${p.name}!`);
+  };
+
+  // Admin: Add Customer
+  document.getElementById("btn-toggle-add-cust").onclick = () => {
+    document.getElementById("add-cust-card").classList.toggle("hidden");
+  };
+  document.getElementById("btn-close-add-cust").onclick = () => {
+    document.getElementById("add-cust-card").classList.add("hidden");
+  };
+  document.getElementById("btn-save-cust").onclick = () => {
+    const u = document.getElementById("new-cust-user").value.trim();
+    const maxPages = Math.max(1, parseInt(document.getElementById("new-cust-maxpages").value || "1", 10));
+    const days = Math.max(1, parseInt(document.getElementById("new-cust-days").value || "30", 10));
+    if (!u) {
+      showToast("Vui lòng nhập tên đăng nhập khách.", "error");
+      return;
+    }
+    state.customers.unshift({
+      id: "u_" + Date.now(),
+      username: u,
+      usedPages: 0,
+      maxPages,
+      aiToday: 0,
+      daysLeft: days,
+      active: true
+    });
+    document.getElementById("new-cust-user").value = "";
+    document.getElementById("add-cust-card").classList.add("hidden");
+    showToast(`Đã tạo tài khoản ${u} (tối đa ${maxPages} Page, ${days} ngày).`);
+    renderAdminCustomers();
+  };
+
+  // Admin: AI Pool & Proxy
+  document.getElementById("btn-import-keys").onclick = () => {
+    const prov = document.getElementById("import-key-provider").value;
+    const raw = document.getElementById("bulk-keys-input").value.trim();
+    if (!raw) {
+      showToast("Vui lòng dán ít nhất 1 dòng API key.", "warning");
+      return;
+    }
+    const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    state.aiPool[prov] = (state.aiPool[prov] || 0) + lines.length;
+    document.getElementById("bulk-keys-input").value = "";
+    showToast(`Đã thêm +${lines.length} key vào hãng ${prov.toUpperCase()} & tự động chia lại Proxy!`);
+    renderAdminAiPool();
+  };
+
+  document.getElementById("btn-rebind-sticky").onclick = () => {
+    const raw = document.getElementById("bulk-proxy-input").value.trim();
+    if (raw) {
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => s.split(":").slice(0, 2).join(":"));
+      state.proxies = [...new Set([...state.proxies, ...lines])];
+      document.getElementById("bulk-proxy-input").value = "";
+    }
+    renderAdminAiPool();
+    showToast(`Đã chia lại Sticky Proxy cho ${state.proxies.length} IP (mỗi hãng tối đa 1–2 key/IP).`);
+  };
+
+  document.getElementById("fallback-active-toggle").onchange = e => {
+    state.fallbackActive = e.target.checked;
+    const txt = document.getElementById("fallback-status-text");
+    txt.textContent = state.fallbackActive ? "Bật" : "Tắt";
+    txt.className = state.fallbackActive ? "text-[var(--success)] font-medium" : "text-[var(--error)] font-medium";
+    renderAdminAiPool();
+    showToast(state.fallbackActive ? "Đã bật chốt chặn trả phí #101." : "Đã tắt chốt chặn trả phí #101.", state.fallbackActive ? "success" : "warning");
+  };
+
+  document.getElementById("btn-sim-rr").onclick = () => {
+    const log = document.getElementById("rr-log");
+    log.innerHTML = "";
+    const order = [
+      { prov: "Google AI Studio", keyPrefix: "Google" },
+      { prov: "Groq", keyPrefix: "Groq" },
+      { prov: "Cerebras", keyPrefix: "Cerebras" },
+      { prov: "Mistral/OR", keyPrefix: "Mistral" },
+      { prov: "Google AI Studio", keyPrefix: "Google" }
+    ];
+    const samplePages = ["Shop Lào 01", "Vientiane Store", "Pakse Mart", "Mỹ Phẩm VTE", "Gia Dụng SVK"];
+    order.forEach((step, idx) => {
+      setTimeout(() => {
+        state.rrCounter++;
+        const proxyIdx = ((state.rrCounter - 1) % state.proxies.length) + 1;
+        const keyNum = Math.floor((state.rrCounter - 1) / 4) + 1;
+        const row = document.createElement("div");
+        row.className = "flex flex-wrap items-center justify-between gap-2 fade-in";
+        row.innerHTML = `
+          <span><span class="text-[var(--primary)]">Tin #${state.rrCounter}</span> [${samplePages[idx]}] → <strong>${step.keyPrefix} #${keyNum}</strong></span>
+          <span class="text-[var(--success)]">Proxy #${proxyIdx} (${state.proxies[proxyIdx - 1]}) • 200 OK</span>
+        `;
+        log.appendChild(row);
+      }, idx * 260);
+    });
+  };
+
+  // ==================== THEME TOGGLE ====================
+  const themeBtn = document.getElementById("btn-theme-toggle");
+  function syncThemeBtn() {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    themeBtn.textContent = isLight ? "🌙" : "☀️";
+    themeBtn.title = isLight ? "Chuyển sang nền Tối" : "Chuyển sang nền Sáng";
+  }
+  themeBtn.onclick = () => {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const next = isLight ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("tooltd-demo-theme", next); } catch (e) {}
+    syncThemeBtn();
+  };
+  syncThemeBtn();
+
+  // ==================== INIT ====================
+  setRole("customer");
+</script>
+</body>
+</html>
