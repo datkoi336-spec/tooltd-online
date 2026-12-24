@@ -308,7 +308,7 @@
             <h3 class="text-sm font-semibold">Kết nối Page Pancake mới</h3>
             <button id="btn-close-add-page" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Đóng ✕</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="space-y-1">
               <label class="text-xs text-[var(--muted-foreground)] block">Tên Page (tự đặt)</label>
               <input id="new-page-name" type="text" placeholder="VD: Thời Trang Luang Prabang" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
@@ -320,6 +320,13 @@
             <div class="space-y-1">
               <label class="text-xs text-[var(--muted-foreground)] block">Pancake Access Token</label>
               <input id="new-page-token" type="password" placeholder="Dán token Pancake..." class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs text-[var(--muted-foreground)] block">Chế độ hoạt động</label>
+              <select id="new-page-mode" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="full">🤖 AI + Câu trả lời nhanh</option>
+                <option value="quick_only">⚡ Chỉ Câu trả lời nhanh (không dùng AI)</option>
+              </select>
             </div>
           </div>
 
@@ -360,6 +367,9 @@
           <select id="qr-page-filter" class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
           <input id="qr-search" type="text" placeholder="Tìm mã hoặc tên sản phẩm (VD: V40, D161)..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
+
+        <!-- Per-Page Quick-Reply-Only Mode Banner -->
+        <div id="qr-mode-banner" class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3"></div>
 
         <!-- Add Quick Reply Form -->
         <div id="add-qr-card" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
@@ -769,6 +779,7 @@
         id: "109482716",
         name: "Shop Lào 01",
         tokenMasked: "eyJhb...9x2Q",
+        replyMode: "full",
         aiEnabled: true,
         fuEnabled: true,
         status: "online",
@@ -785,6 +796,7 @@
         id: "118293045",
         name: "Mỹ Phẩm Vientiane",
         tokenMasked: "eyJhb...4m7K",
+        replyMode: "full",
         aiEnabled: true,
         fuEnabled: true,
         status: "online",
@@ -801,9 +813,10 @@
         id: "102938471",
         name: "Gia Dụng Savannakhet",
         tokenMasked: "eyJhb...8p1R",
+        replyMode: "quick_only",
         aiEnabled: false,
         fuEnabled: true,
-        status: "paused",
+        status: "online",
         todayConvs: 41,
         todayOrders: 5,
         lastSync: "12 giây trước",
@@ -914,6 +927,37 @@
     return p ? p.name : pid;
   }
 
+  function getModeMeta(mode) {
+    if (mode === "quick_only") {
+      return {
+        badgeText: "⚡ Chỉ Trả lời nhanh",
+        badgeClass: "text-[var(--primary)] border-[var(--primary)]",
+        shortLabel: "⚡ Chỉ Trả lời nhanh",
+        toastDesc: "chế độ ⚡ Chỉ Câu trả lời nhanh (không gọi AI)"
+      };
+    }
+    if (mode === "off") {
+      return {
+        badgeText: "⏸ Tạm dừng",
+        badgeClass: "text-[var(--warning)] border-[var(--border)]",
+        shortLabel: "⏸ Tắt Bot",
+        toastDesc: "⏸ Tạm dừng toàn bộ Bot"
+      };
+    }
+    return {
+      badgeText: "● AI + Trả lời nhanh",
+      badgeClass: "text-[var(--success)] border-[var(--border)]",
+      shortLabel: "🤖 AI + Trả lời nhanh",
+      toastDesc: "chế độ 🤖 AI + Câu trả lời nhanh"
+    };
+  }
+
+  function applyPageMode(page, mode) {
+    page.replyMode = mode;
+    page.aiEnabled = mode === "full";
+    page.status = mode === "off" ? "paused" : "online";
+  }
+
   function computeStickyBindings() {
     const pCount = Math.max(1, state.proxies.length);
     const bindings = state.proxies.map(ip => ({
@@ -1020,13 +1064,15 @@
   function renderOverview() {
     const filter = document.getElementById("overview-page-filter").value || "all";
     const list = filter === "all" ? state.pages : state.pages.filter(p => p.id === filter);
-    const activeCount = list.filter(p => p.aiEnabled).length;
+    const fullCount = list.filter(p => (p.replyMode || "full") === "full").length;
+    const quickOnlyCount = list.filter(p => p.replyMode === "quick_only").length;
+    const activeCount = fullCount + quickOnlyCount;
     const convTotal = list.reduce((s, p) => s + p.todayConvs, 0);
     const orderTotal = list.reduce((s, p) => s + p.todayOrders, 0);
     const rate = convTotal ? ((orderTotal / convTotal) * 100).toFixed(1) : "0.0";
 
     document.getElementById("overview-kpis").innerHTML = [
-      { label: "Page đang bật AI", value: `${activeCount} / ${list.length}`, sub: `Gói tối đa ${state.maxPages} Page`, color: "text-[var(--primary)]" },
+      { label: "Page đang hoạt động", value: `${activeCount} / ${list.length}`, sub: `${fullCount} AI đầy đủ • ${quickOnlyCount} chỉ trả lời nhanh`, color: "text-[var(--primary)]" },
       { label: "Hội thoại hôm nay", value: convTotal, sub: "Polling thông minh", color: "text-[var(--foreground)]" },
       { label: "Đã chốt đơn", value: orderTotal, sub: "Xin đủ SĐT + Địa chỉ", color: "text-[var(--success)]" },
       { label: "Tỷ lệ chốt đơn", value: `${rate}%`, sub: "Trên tổng hội thoại", color: "text-[var(--accent)]" }
@@ -1066,22 +1112,26 @@
         }).join("")
       : `<div class="text-xs text-[var(--muted-foreground)]">Chưa có đơn hàng cho Page này.</div>`;
 
-    document.getElementById("overview-quick-toggles").innerHTML = state.pages.map(p => `
-      <div class="flex items-center justify-between gap-2 text-xs">
-        <span class="truncate font-medium">${escapeHtml(p.name)}</span>
-        <button data-toggle-ai="${p.id}" class="px-2.5 py-1 rounded-full border border-[var(--border)] font-medium transition ${p.aiEnabled ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--muted-foreground)]"}">
-          ${p.aiEnabled ? "AI: Bật" : "AI: Tắt"}
-        </button>
-      </div>
-    `).join("");
+    document.getElementById("overview-quick-toggles").innerHTML = state.pages.map(p => {
+      const mode = p.replyMode || (p.aiEnabled ? "full" : "off");
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="truncate font-medium min-w-[100px]">${escapeHtml(p.name)}</span>
+          <select data-mode-select="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="full" ${mode === "full" ? "selected" : ""}>🤖 AI + Trả lời nhanh</option>
+            <option value="quick_only" ${mode === "quick_only" ? "selected" : ""}>⚡ Chỉ Trả lời nhanh</option>
+            <option value="off" ${mode === "off" ? "selected" : ""}>⏸ Tắt Bot</option>
+          </select>
+        </div>
+      `;
+    }).join("");
 
-    document.querySelectorAll("[data-toggle-ai]").forEach(btn => {
-      btn.onclick = () => {
-        const p = state.pages.find(x => x.id === btn.dataset.toggleAi);
+    document.querySelectorAll("[data-mode-select]").forEach(sel => {
+      sel.onchange = () => {
+        const p = state.pages.find(x => x.id === sel.dataset.modeSelect);
         if (!p) return;
-        p.aiEnabled = !p.aiEnabled;
-        p.status = p.aiEnabled ? "online" : "paused";
-        showToast(`${p.aiEnabled ? "Đã bật" : "Đã tạm dừng"} AI cho ${p.name}`);
+        applyPageMode(p, sel.value);
+        showToast(`${p.name} → ${getModeMeta(sel.value).toastDesc}`);
         renderOverview();
       };
     });
@@ -1093,47 +1143,52 @@
     const pct = Math.min(100, Math.round((state.pages.length / state.maxPages) * 100));
     document.getElementById("page-quota-bar").style.width = `${pct}%`;
 
-    document.getElementById("pages-list").innerHTML = state.pages.map(p => `
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <div class="font-semibold text-sm truncate">${escapeHtml(p.name)}</div>
-            <div class="text-xs text-[var(--muted-foreground)] font-mono">Page ID: ${escapeHtml(p.id)}</div>
+    document.getElementById("pages-list").innerHTML = state.pages.map(p => {
+      const mode = p.replyMode || (p.aiEnabled ? "full" : "off");
+      const meta = getModeMeta(mode);
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">${escapeHtml(p.name)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-mono">Page ID: ${escapeHtml(p.id)}</div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full border shrink-0 ${meta.badgeClass}">
+              ${meta.badgeText}
+            </span>
           </div>
-          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] shrink-0 ${p.aiEnabled ? "text-[var(--success)]" : "text-[var(--warning)]"}">
-            ${p.aiEnabled ? "● Đang chạy" : "⏸ Tạm dừng"}
-          </span>
-        </div>
 
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[var(--muted-foreground)]">Token (đã mã hóa):</span>
-          <span class="font-mono">${escapeHtml(p.tokenMasked)}</span>
-        </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Token (đã mã hóa):</span>
+            <span class="font-mono">${escapeHtml(p.tokenMasked)}</span>
+          </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)]">Đồng bộ: ${p.lastSync} • ${p.todayOrders} đơn hôm nay</span>
-          <div class="flex items-center gap-1.5">
-            <button data-p-ai="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] transition ${p.aiEnabled ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"}">
-              AI ${p.aiEnabled ? "Bật" : "Tắt"}
-            </button>
-            <button data-p-fu="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] transition ${p.fuEnabled ? "bg-[var(--secondary)] text-[var(--success)]" : "bg-[var(--content)] text-[var(--muted-foreground)]"}">
-              FU ${p.fuEnabled ? "Bật" : "Tắt"}
-            </button>
-            <button data-p-del="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)] transition">
-              Xóa
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">Đồng bộ: ${p.lastSync} • ${p.todayOrders} đơn hôm nay</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select data-p-mode="${p.id}" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="full" ${mode === "full" ? "selected" : ""}>🤖 AI + Trả lời nhanh</option>
+                <option value="quick_only" ${mode === "quick_only" ? "selected" : ""}>⚡ Chỉ Trả lời nhanh</option>
+                <option value="off" ${mode === "off" ? "selected" : ""}>⏸ Tắt Bot</option>
+              </select>
+              <button data-p-fu="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] transition ${p.fuEnabled ? "bg-[var(--secondary)] text-[var(--success)]" : "bg-[var(--content)] text-[var(--muted-foreground)]"}">
+                FU ${p.fuEnabled ? "Bật" : "Tắt"}
+              </button>
+              <button data-p-del="${p.id}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)] transition">
+                Xóa
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
 
-    document.querySelectorAll("[data-p-ai]").forEach(btn => {
-      btn.onclick = () => {
-        const p = state.pages.find(x => x.id === btn.dataset.pAi);
+    document.querySelectorAll("[data-p-mode]").forEach(sel => {
+      sel.onchange = () => {
+        const p = state.pages.find(x => x.id === sel.dataset.pMode);
         if (!p) return;
-        p.aiEnabled = !p.aiEnabled;
-        p.status = p.aiEnabled ? "online" : "paused";
-        showToast(`${p.aiEnabled ? "Đã bật" : "Đã tắt"} AI trên ${p.name}`);
+        applyPageMode(p, sel.value);
+        showToast(`${p.name} → ${getModeMeta(sel.value).toastDesc}`);
         renderPages();
       };
     });
@@ -1163,6 +1218,35 @@
 
   function renderQuickReplies() {
     const pid = document.getElementById("qr-page-filter").value || (state.pages[0] && state.pages[0].id);
+    const currentPage = state.pages.find(x => x.id === pid);
+    const modeBanner = document.getElementById("qr-mode-banner");
+    if (modeBanner && currentPage) {
+      const mode = currentPage.replyMode || (currentPage.aiEnabled ? "full" : "off");
+      const meta = getModeMeta(mode);
+      const isQuickOnly = mode === "quick_only";
+      modeBanner.innerHTML = `
+        <div class="text-xs space-y-0.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-semibold text-[var(--foreground)]">${escapeHtml(currentPage.name)}</span>
+            <span class="px-2 py-0.5 rounded-full border ${meta.badgeClass}">${meta.badgeText}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">
+            ${isQuickOnly
+              ? "Bot chỉ gửi đúng câu trả lời nhanh & ảnh khi khách hỏi/bình luận khớp mã — không gọi AI trả lời câu hỏi tự do."
+              : "Bot vừa gửi câu trả lời nhanh & ảnh vừa dùng AI tư vấn thêm khi khách hỏi ngoài mẫu."}
+          </div>
+        </div>
+        <button id="btn-qr-toggle-only" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition whitespace-nowrap ${isQuickOnly ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)] hover:opacity-90" : "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] hover:opacity-90"}">
+          ${isQuickOnly ? "🤖 Chuyển sang AI + Trả lời nhanh" : "⚡ Bật chế độ Chỉ Trả lời nhanh"}
+        </button>
+      `;
+      document.getElementById("btn-qr-toggle-only").onclick = () => {
+        const nextMode = isQuickOnly ? "full" : "quick_only";
+        applyPageMode(currentPage, nextMode);
+        showToast(`${currentPage.name} → ${getModeMeta(nextMode).toastDesc}`);
+        renderQuickReplies();
+      };
+    }
     const q = (document.getElementById("qr-search").value || "").trim().toLowerCase();
     const items = state.quickReplies.filter(item =>
       item.pageId === pid &&
@@ -1478,13 +1562,15 @@
       return;
     }
     const masked = tok.length >= 10 ? `${tok.slice(0, 5)}...${tok.slice(-4)}` : "****";
+    const mode = (document.getElementById("new-page-mode") && document.getElementById("new-page-mode").value) || "full";
     state.pages.push({
       id,
       name,
       tokenMasked: masked,
-      aiEnabled: true,
+      replyMode: mode,
+      aiEnabled: mode === "full",
       fuEnabled: true,
-      status: "online",
+      status: mode === "off" ? "paused" : "online",
       todayConvs: 0,
       todayOrders: 0,
       lastSync: "vừa xong",
@@ -1499,7 +1585,7 @@
     document.getElementById("new-page-token").value = "";
     document.getElementById("add-page-card").classList.add("hidden");
     syncPageSelects();
-    showToast(`Đã thêm và bật bot cho Page "${name}"!`);
+    showToast(`Đã thêm "${name}" với ${getModeMeta(mode).toastDesc}!`);
     renderPages();
   };
 
