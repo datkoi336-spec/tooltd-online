@@ -480,9 +480,14 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3">
         <input id="admin-cust-search" type="text" placeholder="Tìm tài khoản khách..." class="flex-1 min-w-[200px] max-w-sm px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-        <button id="btn-toggle-add-cust" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
-          + Tạo tài khoản khách
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-toggle-bulk-cust" class="px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold hover:opacity-90 transition">
+            ⚡ Tạo hàng loạt
+          </button>
+          <button id="btn-toggle-add-cust" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+            + Tạo tài khoản khách
+          </button>
+        </div>
       </div>
 
       <!-- Create Customer Form -->
@@ -512,6 +517,89 @@
         <button id="btn-save-cust" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
           ✅ Tạo tài khoản & Cấp quyền
         </button>
+      </div>
+
+      <!-- Bulk Create Customers Card -->
+      <div id="bulk-cust-card" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">⚡ Tạo tài khoản hàng loạt</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Cấp nhanh 5–100 tài khoản cùng lúc, tự xuất danh sách gửi khách (Copy / Excel)</p>
+          </div>
+          <button id="btn-close-bulk-cust" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">Đóng ✕</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-bmode="auto" class="bmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+            Sinh tự động theo số lượng
+          </button>
+          <button type="button" data-bmode="paste" class="bmode-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+            Dán danh sách sẵn
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Số Page tối đa</label>
+            <input id="bulk-maxpages" type="number" min="1" max="50" value="3" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Số ngày sử dụng</label>
+            <input id="bulk-days" type="number" min="1" max="365" value="30" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Kiểu mật khẩu</label>
+            <select id="bulk-pass-mode" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="random">Tự sinh ngẫu nhiên 8 ký tự</option>
+              <option value="fixed">Dùng chung 1 mật khẩu</option>
+            </select>
+          </div>
+          <div id="bulk-fixed-pass-wrap" class="hidden space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Mật khẩu chung</label>
+            <input id="bulk-fixed-pass" type="text" value="123456a@" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+        </div>
+
+        <div id="bmode-auto" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Tiền tố tên đăng nhập</label>
+            <input id="bulk-prefix" type="text" value="shop_" placeholder="VD: shop_" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Số lượng tài khoản (1–100)</label>
+            <input id="bulk-count" type="number" min="1" max="100" value="10" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">Bắt đầu từ số</label>
+            <input id="bulk-start-num" type="number" min="1" max="9999" value="1" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+        </div>
+
+        <div id="bmode-paste" class="hidden space-y-1.5">
+          <label class="text-xs text-[var(--muted-foreground)] block">Mỗi dòng 1 tài khoản (hỗ trợ: <span class="font-mono">username</span> hoặc <span class="font-mono">username|matkhau</span> hoặc <span class="font-mono">username|matkhau|soPage|soNgay</span>)</label>
+          <textarea id="bulk-cust-lines" rows="5" placeholder="savan_01&#10;vientiane_02|abc12345&#10;pakse_03|xyz98765|5|60" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-run-bulk-cust" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+            ⚡ Tạo hàng loạt ngay
+          </button>
+        </div>
+
+        <div id="bulk-cust-result" class="hidden bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 space-y-2.5 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="bulk-result-count" class="text-xs font-semibold text-[var(--success)]">Đã tạo 0 tài khoản</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-copy-bulk-result" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90 transition">
+                📋 Copy danh sách
+              </button>
+              <button id="btn-export-bulk-csv" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+                📥 Tải file Excel (.csv)
+              </button>
+            </div>
+          </div>
+          <pre id="bulk-result-text" class="text-xs font-mono whitespace-pre-wrap break-words max-h-56 overflow-y-auto tab-scroll text-[var(--foreground)] p-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)]"></pre>
+        </div>
       </div>
 
       <!-- Customers Table -->
@@ -1505,6 +1593,7 @@
 
   // Admin: Add Customer
   document.getElementById("btn-toggle-add-cust").onclick = () => {
+    document.getElementById("bulk-cust-card").classList.add("hidden");
     document.getElementById("add-cust-card").classList.toggle("hidden");
   };
   document.getElementById("btn-close-add-cust").onclick = () => {
@@ -1531,6 +1620,158 @@
     document.getElementById("add-cust-card").classList.add("hidden");
     showToast(`Đã tạo tài khoản ${u} (tối đa ${maxPages} Page, ${days} ngày).`);
     renderAdminCustomers();
+  };
+
+  // Admin: Bulk Create Customers
+  let bulkCustMode = "auto";
+  let lastBulkCreated = [];
+
+  function genRandomPassword(len = 8) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    let out = "";
+    for (let i = 0; i < len; i++) {
+      out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+  }
+
+  document.getElementById("btn-toggle-bulk-cust").onclick = () => {
+    document.getElementById("add-cust-card").classList.add("hidden");
+    document.getElementById("bulk-cust-card").classList.toggle("hidden");
+  };
+  document.getElementById("btn-close-bulk-cust").onclick = () => {
+    document.getElementById("bulk-cust-card").classList.add("hidden");
+  };
+  document.querySelectorAll(".bmode-btn").forEach(btn => {
+    btn.onclick = () => {
+      bulkCustMode = btn.dataset.bmode;
+      document.querySelectorAll(".bmode-btn").forEach(b => {
+        const active = b.dataset.bmode === bulkCustMode;
+        b.className = active
+          ? "bmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+          : "bmode-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] transition";
+      });
+      document.getElementById("bmode-auto").classList.toggle("hidden", bulkCustMode !== "auto");
+      document.getElementById("bmode-paste").classList.toggle("hidden", bulkCustMode !== "paste");
+    };
+  });
+  document.getElementById("bulk-pass-mode").onchange = e => {
+    document.getElementById("bulk-fixed-pass-wrap").classList.toggle("hidden", e.target.value !== "fixed");
+  };
+  document.getElementById("btn-run-bulk-cust").onclick = () => {
+    const defaultMaxPages = Math.max(1, parseInt(document.getElementById("bulk-maxpages").value || "3", 10));
+    const defaultDays = Math.max(1, parseInt(document.getElementById("bulk-days").value || "30", 10));
+    const passMode = document.getElementById("bulk-pass-mode").value;
+    const fixedPass = document.getElementById("bulk-fixed-pass").value.trim() || "123456a@";
+    const existing = new Set(state.customers.map(c => c.username.toLowerCase()));
+    const created = [];
+    let skipped = 0;
+
+    if (bulkCustMode === "auto") {
+      const prefix = document.getElementById("bulk-prefix").value.trim() || "shop_";
+      const count = Math.min(100, Math.max(1, parseInt(document.getElementById("bulk-count").value || "10", 10)));
+      let num = Math.max(1, parseInt(document.getElementById("bulk-start-num").value || "1", 10));
+      while (created.length < count) {
+        const candidate = `${prefix}${String(num).padStart(2, "0")}`;
+        num++;
+        if (existing.has(candidate.toLowerCase())) continue;
+        existing.add(candidate.toLowerCase());
+        const pw = passMode === "fixed" ? fixedPass : genRandomPassword(8);
+        created.push({
+          username: candidate,
+          password: pw,
+          maxPages: defaultMaxPages,
+          daysLeft: defaultDays
+        });
+      }
+    } else {
+      const raw = document.getElementById("bulk-cust-lines").value.trim();
+      if (!raw) {
+        showToast("Vui lòng dán ít nhất 1 dòng tài khoản.", "warning");
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      lines.forEach(line => {
+        const parts = line.split("|").map(s => s.trim());
+        const username = parts[0];
+        if (!username || existing.has(username.toLowerCase())) {
+          skipped++;
+          return;
+        }
+        existing.add(username.toLowerCase());
+        const password = parts[1] || (passMode === "fixed" ? fixedPass : genRandomPassword(8));
+        const maxPages = Math.max(1, parseInt(parts[2] || "", 10) || defaultMaxPages);
+        const daysLeft = Math.max(1, parseInt(parts[3] || "", 10) || defaultDays);
+        created.push({ username, password, maxPages, daysLeft });
+      });
+    }
+
+    if (!created.length) {
+      showToast(skipped ? `Không tạo được (trùng ${skipped} tài khoản đã có).` : "Không có tài khoản hợp lệ để tạo.", "warning");
+      return;
+    }
+
+    const baseTs = Date.now();
+    created.slice().reverse().forEach((item, idx) => {
+      state.customers.unshift({
+        id: `u_${baseTs}_${idx}`,
+        username: item.username,
+        usedPages: 0,
+        maxPages: item.maxPages,
+        aiToday: 0,
+        daysLeft: item.daysLeft,
+        active: true
+      });
+    });
+
+    lastBulkCreated = created;
+    const text = created
+      .map(c => `${c.username} | ${c.password} | ${c.maxPages} Page | ${c.daysLeft} ngày | https://tooltd.online`)
+      .join("\n");
+    document.getElementById("bulk-result-count").textContent =
+      `Đã tạo ${created.length} tài khoản` + (skipped ? ` (bỏ qua ${skipped} trùng)` : "");
+    document.getElementById("bulk-result-text").textContent = text;
+    document.getElementById("bulk-cust-result").classList.remove("hidden");
+    renderAdminCustomers();
+    showToast(`Đã tạo thành công ${created.length} tài khoản` + (skipped ? `, bỏ qua ${skipped} trùng.` : "!"));
+  };
+
+  document.getElementById("btn-copy-bulk-result").onclick = async () => {
+    const text = document.getElementById("bulk-result-text").textContent || "";
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Đã copy danh sách tài khoản!");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("Đã copy danh sách tài khoản!");
+    }
+  };
+
+  document.getElementById("btn-export-bulk-csv").onclick = () => {
+    if (!lastBulkCreated.length) return;
+    const rows = [["Tai khoan", "Mat khau", "So Page toi da", "So ngay", "Link dang nhap"]];
+    lastBulkCreated.forEach(c => {
+      rows.push([c.username, c.password, c.maxPages, c.daysLeft, "https://tooltd.online"]);
+    });
+    const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tooltd_accounts_${lastBulkCreated.length}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Đã tải file Excel (${lastBulkCreated.length} tài khoản).`);
   };
 
   // Admin: AI Pool & Proxy
