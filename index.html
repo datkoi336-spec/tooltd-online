@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>toolTD AI Sale — tooltd.online</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <meta name="description" content="toolTD AI Sale Cloud — Bản Demo Web SaaS quản lý 140+ Page Pancake tự động chốt đơn 24/7." />
+  <meta name="description" content="toolTD AI Sale Cloud — Bản Demo Web SaaS quản lý Page Pancake tự động chốt đơn 24/7." />
   <script>
     (function () {
       try {
@@ -115,7 +115,7 @@
         <img src="logo.jpg" alt="toolTD" class="w-8 h-8 rounded-lg object-cover border border-[var(--border)] shrink-0" />
         <div class="min-w-0">
           <div class="font-bold text-sm leading-tight truncate">toolTD AI Sale</div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-tight">tooltd.online • Bản Demo Web SaaS (140+ Page)</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-tight">tooltd.online • Bản Demo Web SaaS</div>
         </div>
       </div>
 
@@ -127,7 +127,7 @@
           👤 Khách hàng
         </button>
         <button data-role="admin" class="role-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] transition">
-          🛡️ Admin (140 Page)
+          🛡️ Admin
         </button>
         <button id="btn-theme-toggle" type="button" title="Đổi giao diện Sáng / Tối" class="px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition">
           ☀️
@@ -188,8 +188,7 @@
           <span class="font-semibold text-sm truncate">shop_laos_01</span>
           <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">Đang chạy</span>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)]">Gói <span id="sidebar-plan-limit">5</span> Page • Còn <strong>26 ngày</strong></div>
-        <div class="text-xs text-[var(--muted-foreground)]">AI Cloud tự động xoay (ẩn API)</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Gói <span id="sidebar-plan-limit">3</span> Page • Còn <strong>26 ngày</strong></div>
       </div>
 
       <nav class="flex md:flex-col gap-1.5 overflow-x-auto tab-scroll pb-1 md:pb-0">
@@ -274,10 +273,10 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-medium">Hạn mức gói của bạn</span>
-            <span id="page-quota-text" class="font-semibold text-[var(--primary)]">3 / 5 Page</span>
+            <span id="page-quota-text" class="font-semibold text-[var(--primary)]">3 / 3 Page</span>
           </div>
           <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
-            <div id="page-quota-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 60%"></div>
+            <div id="page-quota-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 100%"></div>
           </div>
         </div>
 
@@ -651,7 +650,7 @@
     role: "customer",
     ctab: "overview",
     atab: "customers",
-    maxPages: 5,
+    maxPages: 3,
     pendingQrImage: "",
     editingQrId: null,
     rrCounter: 0,
@@ -756,7 +755,7 @@
       { id: "c3", customer: "Vilayphone K.", pageId: "102938471", lastMsg: "ຂໍຖາມລາຄາສົ່ງແນ່ເຈົ້າ", tag: "T151", aiOn: false, updated: "7 phút trước" }
     ],
     customers: [
-      { id: "u1", username: "shop_laos_01", usedPages: 3, maxPages: 5, aiToday: 412, daysLeft: 26, active: true },
+      { id: "u1", username: "shop_laos_01", usedPages: 3, maxPages: 3, aiToday: 412, daysLeft: 26, active: true },
       { id: "u2", username: "vientiane_store", usedPages: 8, maxPages: 10, aiToday: 1120, daysLeft: 18, active: true },
       { id: "u3", username: "pakse_mart", usedPages: 4, maxPages: 5, aiToday: 590, daysLeft: 5, active: true },
       { id: "u4", username: "luang_shop", usedPages: 2, maxPages: 3, aiToday: 0, daysLeft: 0, active: false }
@@ -1319,7 +1318,7 @@
   };
   document.getElementById("btn-demo-admin").onclick = () => {
     setRole("admin");
-    showToast("Đang xem giao diện Admin quản lý 140 Page.");
+    showToast("Đang xem giao diện Admin.");
   };
 
   // Filters
