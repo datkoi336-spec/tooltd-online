@@ -2180,10 +2180,21 @@
     const avgClose = Math.max(1, targetTotalMsgs / count);
     let prevClose = Math.max(1, Math.round(closeVals[0] * (0.85 + rng() * 0.3)));
 
-    // Distribute orders proportionally to messages with small variance
+    // Distribute orders proportionally using largest-remainder so small 24h buckets match exact totals
     const ordRaw = closeVals.map(c => Math.max(0, c * (baseRate * (0.72 + rng() * 0.56))));
     const ordSum = ordRaw.reduce((s, v) => s + v, 0) || 1;
-    const ordVals = ordRaw.map(v => Math.round((v / ordSum) * targetTotalOrders));
+    const ordScaled = ordRaw.map(v => (v / ordSum) * targetTotalOrders);
+    const ordVals = ordScaled.map(v => Math.floor(v));
+    let ordRem = Math.round(targetTotalOrders) - ordVals.reduce((s, v) => s + v, 0);
+    const ordOrder = ordScaled
+      .map((v, i) => ({ i, frac: v - Math.floor(v), cap: closeVals[i] - ordVals[i] }))
+      .sort((a, b) => b.frac - a.frac);
+    for (let k = 0; k < ordOrder.length && ordRem > 0; k++) {
+      if (ordOrder[k].cap > 0) {
+        ordVals[ordOrder[k].i]++;
+        ordRem--;
+      }
+    }
 
     for (let i = 0; i < count; i++) {
       const close = closeVals[i];
