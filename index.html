@@ -26,8 +26,8 @@
       --border: rgba(0, 229, 255, 0.18);
       --card-border: rgba(0, 229, 255, 0.12);
       --foreground: #eaf4ff;
-      --muted-foreground: #8ea4c8;
-      --placeholder: #5f7599;
+      --muted-foreground: #a8c0e0;
+      --placeholder: #7a93b8;
       --primary: #00e5ff;
       --primary-foreground: #03131f;
       --secondary: rgba(20, 31, 61, 0.9);
@@ -66,8 +66,12 @@
       --chart-3: #059669;
       --chart-4: #d97706;
     }
+    html { font-size: 16px; }
+    @media (min-width: 768px) { html { font-size: 18px; } }
+    @media (min-width: 1440px) { html { font-size: 19px; } }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
       background-color: var(--background);
       background-image:
         radial-gradient(900px 520px at 12% -8%, rgba(0, 229, 255, 0.13), transparent 60%),
@@ -210,19 +214,19 @@
       </div>
 
       <nav class="flex md:flex-col gap-1.5 overflow-x-auto tab-scroll pb-1 md:pb-0">
-        <button data-ctab="overview" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+        <button data-ctab="overview" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
           <span>📊</span><span>Tổng quan</span>
         </button>
-        <button data-ctab="pages" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+        <button data-ctab="pages" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
           <span>🔗</span><span>Quản lý Page (ID & Token)</span>
         </button>
-        <button data-ctab="replies" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+        <button data-ctab="replies" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
           <span>⚡</span><span>Câu trả lời nhanh & Ảnh</span>
         </button>
-        <button data-ctab="followup" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+        <button data-ctab="followup" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
           <span>⏱️</span><span>Cài đặt Follow-up</span>
         </button>
-        <button data-ctab="orders" class="ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left transition">
+        <button data-ctab="orders" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
           <span>💬</span><span>Hội thoại & Đơn hàng</span>
         </button>
       </nav>
@@ -447,7 +451,7 @@
             <span class="text-xs text-[var(--muted-foreground)]" id="orders-count-label">0 đơn</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
+            <table class="w-full text-sm text-left">
               <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
                 <tr>
                   <th class="px-4 py-2.5 whitespace-nowrap">Khách hàng</th>
@@ -623,7 +627,7 @@
       <!-- Customers Table -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left">
+          <table class="w-full text-sm text-left">
             <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
               <tr>
                 <th class="px-4 py-2.5 whitespace-nowrap">Tài khoản</th>
@@ -729,7 +733,7 @@
           <span class="text-xs text-[var(--muted-foreground)]" id="sticky-summary-label">Đang hiển thị 15 Proxy</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left">
+          <table class="w-full text-sm text-left">
             <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
               <tr>
                 <th class="px-4 py-2.5 whitespace-nowrap">Proxy IP</th>
@@ -985,8 +989,8 @@
     document.querySelectorAll(".ctab-btn").forEach(btn => {
       const active = btn.dataset.ctab === tab;
       btn.className = active
-        ? "ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-left bg-[var(--primary)] text-[var(--primary-foreground)] transition"
-        : "ctab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap text-left text-[var(--muted-foreground)] hover:bg-[var(--content)] hover:text-[var(--foreground)] transition";
+        ? "ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap text-left bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left text-[var(--muted-foreground)] hover:bg-[var(--content)] hover:text-[var(--foreground)] transition";
     });
     renderCustomerView();
   }
@@ -1268,12 +1272,12 @@
     document.getElementById("convs-list").innerHTML = convs.map(c => `
       <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0 space-y-0.5">
-          <div class="flex items-center gap-2 text-xs">
+          <div class="flex items-center gap-2 text-sm">
             <span class="font-semibold text-[var(--foreground)]">${escapeHtml(c.customer)}</span>
             <span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono text-[var(--primary)]">${escapeHtml(c.tag)}</span>
             <span class="text-[var(--muted-foreground)]">• ${escapeHtml(pageNameById(c.pageId))}</span>
           </div>
-          <div class="text-xs text-[var(--muted-foreground)]">"${escapeHtml(c.lastMsg)}" (${escapeHtml(c.updated)})</div>
+          <div class="text-sm text-[var(--muted-foreground)]">"${escapeHtml(c.lastMsg)}" (${escapeHtml(c.updated)})</div>
         </div>
         <button data-conv-toggle="${c.id}" class="px-3 py-1 rounded-full text-xs border border-[var(--border)] font-medium transition ${c.aiOn ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--warning)]"}">
           ${c.aiOn ? "AI đang trả lời" : "Đã tạm dừng AI"}
