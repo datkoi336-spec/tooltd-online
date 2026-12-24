@@ -105,6 +105,64 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
+
+    /* Animated Floating Zalo Button */
+    .zalo-btn {
+      overflow: visible;
+      isolation: isolate;
+      box-shadow: 0 8px 26px rgba(0, 104, 255, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+    }
+    .zalo-btn::before,
+    .zalo-btn::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 2px solid rgba(10, 132, 255, 0.65);
+      pointer-events: none;
+      z-index: -1;
+      animation: zaloRipple 2.4s cubic-bezier(0.2, 0.65, 0.35, 1) infinite;
+    }
+    .zalo-btn::after {
+      animation-delay: 1.2s;
+    }
+    @keyframes zaloRipple {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.42, 1.65); opacity: 0; }
+    }
+    .zalo-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .zalo-shine::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -60%;
+      width: 45%;
+      height: 140%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: zaloShine 3.6s ease-in-out infinite;
+    }
+    @keyframes zaloShine {
+      0%, 55% { left: -60%; }
+      100% { left: 140%; }
+    }
+    .zalo-icon-wrap {
+      animation: zaloWiggle 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes zaloWiggle {
+      0%, 76%, 100% { transform: rotate(0deg) scale(1); }
+      80% { transform: rotate(-12deg) scale(1.06); }
+      84% { transform: rotate(10deg) scale(1.06); }
+      88% { transform: rotate(-7deg) scale(1.03); }
+      92% { transform: rotate(4deg) scale(1); }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -118,16 +176,17 @@
     type="button"
     title="Nhắn tin hỗ trợ qua Zalo"
     aria-label="Chat Zalo"
-    class="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-50 inline-flex items-center sm:gap-2.5 p-1 sm:pl-1.5 sm:pr-5 sm:py-1.5 rounded-full border-2 border-white/95 text-white font-bold text-sm shadow-[0_6px_18px_rgba(0,104,255,0.45)] sm:shadow-[0_8px_24px_rgba(0,104,255,0.45)] transition-transform duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-    style="background: linear-gradient(135deg, #0a84ff, #0052d9);"
+    class="zalo-btn fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-50 inline-flex items-center sm:gap-2.5 p-1 sm:pl-1.5 sm:pr-5 sm:py-1.5 rounded-full border-2 border-white/95 text-white font-bold text-sm transition-transform duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+    style="background: linear-gradient(135deg, #1690ff, #0052d9);"
   >
-    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+    <span class="zalo-shine" aria-hidden="true"></span>
+    <span class="zalo-icon-wrap relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
       <svg viewBox="0 0 36 36" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
         <path fill="#0068FF" d="M18 5C10.27 5 4 10.37 4 17c0 3.53 1.78 6.7 4.61 8.89-.15 1.85-.86 3.74-1.76 4.86-.23.29-.03.72.34.72 2.27 0 4.83-.97 6.38-1.95 1.41.32 2.9.48 4.43.48 7.73 0 14-5.37 14-12S25.73 5 18 5z"/>
         <text x="18" y="20" text-anchor="middle" fill="#FFFFFF" font-size="8.6" font-weight="800" font-family="Segoe UI, Arial, sans-serif">Zalo</text>
       </svg>
     </span>
-    <span class="hidden sm:inline tracking-wide whitespace-nowrap">Chat Zalo</span>
+    <span class="hidden sm:inline relative tracking-wide whitespace-nowrap drop-shadow-sm">Chat Zalo</span>
   </button>
 
   <!-- Top Demo Role Switcher Bar -->
@@ -228,6 +287,9 @@
         </button>
         <button data-ctab="orders" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
           <span>💬</span><span>Hội thoại & Đơn hàng</span>
+        </button>
+        <button data-ctab="analytics" class="ctab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap text-left transition">
+          <span>📈</span><span>Biểu đồ tin nhắn</span>
         </button>
       </nav>
 
@@ -483,6 +545,84 @@
             <span class="text-xs text-[var(--muted-foreground)]">Bật / tắt AI riêng từng khách</span>
           </div>
           <div id="convs-list" class="divide-y divide-[var(--card-border)]"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Message & Order Stock-Style Chart -->
+      <div id="ctab-analytics" class="ctab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">📈 Biểu đồ tin nhắn & chốt đơn</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Theo dõi biến động nhắn tin và tỷ lệ chốt đơn theo thời gian thực (dạng biểu đồ chứng khoán)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="analytics-page-filter" class="px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="all">Tất cả Page</option>
+            </select>
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+              <button type="button" data-tf="24h" class="atf-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">24h</button>
+              <button type="button" data-tf="7d" class="atf-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition">7 ngày</button>
+              <button type="button" data-tf="30d" class="atf-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition">30 ngày</button>
+            </div>
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+              <button type="button" data-ctype="line" class="actype-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition">📈 Đường</button>
+              <button type="button" data-ctype="candle" class="actype-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition">🕯️ Nến</button>
+            </div>
+            <button id="btn-analytics-live" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold transition flex items-center gap-1.5">
+              <span id="live-dot" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>
+              <span>Live</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ticker KPI Row -->
+        <div id="analytics-ticker" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <!-- Interactive Stock Chart Canvas Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-semibold text-[var(--foreground)]" id="stock-chart-title">Biến động tin nhắn & đơn chốt</span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)] inline-block"></span> Tin nhắn
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[var(--success)] inline-block"></span> Chốt đơn
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[var(--error)] inline-block"></span> Giảm so với nhịp trước
+              </span>
+            </div>
+            <span class="text-[var(--muted-foreground)]">Di chuột / chạm vào biểu đồ để xem chi tiết</span>
+          </div>
+
+          <div id="stock-chart-wrap" class="relative w-full h-[340px] sm:h-[420px] select-none">
+            <canvas id="stock-chart-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+            <div id="stock-tooltip" class="hidden pointer-events-none absolute top-3 left-3 z-10 min-w-[170px] rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2.5 text-xs shadow-xl space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Per-Page Sparkline Comparison Table -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">So sánh biến động từng Page</h3>
+            <span class="text-xs text-[var(--muted-foreground)]" id="analytics-table-label">Cập nhật theo khung thời gian</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+                <tr>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Page</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Đồ thị xu hướng</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Tin nhắn</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Chốt đơn</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Tỷ lệ chốt</th>
+                  <th class="px-4 py-2.5 whitespace-nowrap">Xu hướng</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-page-table" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -980,6 +1120,7 @@
     const selects = [
       { id: "overview-page-filter", includeAll: true },
       { id: "orders-page-filter", includeAll: true },
+      { id: "analytics-page-filter", includeAll: true },
       { id: "qr-page-filter", includeAll: false },
       { id: "fu-page-filter", includeAll: false }
     ];
@@ -1022,12 +1163,16 @@
       syncPageSelects();
       setCustomerTab(state.ctab);
     } else if (role === "admin") {
+      stopAnalyticsLive();
       setAdminTab(state.atab);
+    } else {
+      stopAnalyticsLive();
     }
   }
 
   function setCustomerTab(tab) {
     state.ctab = tab;
+    if (tab !== "analytics") stopAnalyticsLive();
     document.querySelectorAll(".ctab-panel").forEach(p => p.classList.add("hidden"));
     document.getElementById(`ctab-${tab}`).classList.remove("hidden");
     document.querySelectorAll(".ctab-btn").forEach(btn => {
@@ -1059,6 +1204,7 @@
     if (state.ctab === "replies") renderQuickReplies();
     if (state.ctab === "followup") renderFollowup();
     if (state.ctab === "orders") renderOrdersAndConvs();
+    if (state.ctab === "analytics") renderAnalytics();
   }
 
   function renderOverview() {
@@ -1957,8 +2103,576 @@
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("tooltd-demo-theme", next); } catch (e) {}
     syncThemeBtn();
+    if (state.role === "customer" && state.ctab === "analytics") {
+      drawStockChart();
+    }
   };
   syncThemeBtn();
+
+  // ==================== STOCK-STYLE MESSAGE ANALYTICS ====================
+  const analyticsState = {
+    tf: "24h",
+    ctype: "line",
+    live: false,
+    timer: null,
+    hoverIdx: -1,
+    series: [],
+    cache: {}
+  };
+
+  function seedHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function makeRand(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return () => {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+  }
+
+  function getSeriesForPage(pageId, tf) {
+    const key = `${pageId}_${tf}`;
+    if (analyticsState.cache[key]) return analyticsState.cache[key];
+
+    const page = state.pages.find(p => p.id === pageId);
+    const scale = page ? Math.max(0.5, page.todayConvs / 55) : 1.0;
+    const rng = makeRand(seedHash(key));
+    const count = tf === "24h" ? 24 : tf === "7d" ? 14 : 30;
+    const pts = [];
+    let prevClose = Math.round((18 + rng() * 14) * scale);
+
+    for (let i = 0; i < count; i++) {
+      let label = "";
+      let wave = 1;
+      if (tf === "24h") {
+        label = `${String(i).padStart(2, "0")}:00`;
+        wave = (i >= 9 && i <= 12) ? 1.45 : (i >= 19 && i <= 22) ? 1.85 : (i >= 1 && i <= 6) ? 0.42 : 1.0;
+      } else if (tf === "7d") {
+        const d = Math.floor(i / 2);
+        const dayNames = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+        label = `${dayNames[d % 7]} ${i % 2 === 0 ? "Sáng" : "Tối"}`;
+        wave = i % 2 === 0 ? 0.95 : 1.45;
+      } else {
+        label = `${i + 1}/12`;
+        wave = 0.8 + Math.sin(i * 0.45) * 0.3 + (i > 20 ? 0.25 : 0);
+      }
+
+      const open = Math.max(3, prevClose);
+      const target = Math.max(4, Math.round((20 + rng() * 26) * wave * scale));
+      const close = Math.max(3, Math.round(open * 0.35 + target * 0.65 + (rng() - 0.45) * 14 * scale));
+      const high = Math.max(open, close) + Math.round((2 + rng() * 10) * scale);
+      const low = Math.max(1, Math.min(open, close) - Math.round((2 + rng() * 9) * scale));
+      const rate = 0.09 + rng() * 0.11;
+      const orders = Math.max(0, Math.round(close * rate));
+      pts.push({ label, open, high, low, close, orders });
+      prevClose = close;
+    }
+
+    analyticsState.cache[key] = pts;
+    return pts;
+  }
+
+  function getActiveSeries() {
+    const filter = document.getElementById("analytics-page-filter").value || "all";
+    if (filter !== "all") {
+      return getSeriesForPage(filter, analyticsState.tf);
+    }
+    const perPage = state.pages.map(p => getSeriesForPage(p.id, analyticsState.tf));
+    if (!perPage.length) return [];
+    const len = perPage[0].length;
+    const agg = [];
+    for (let i = 0; i < len; i++) {
+      agg.push({
+        label: perPage[0][i].label,
+        open: perPage.reduce((s, arr) => s + arr[i].open, 0),
+        high: perPage.reduce((s, arr) => s + arr[i].high, 0),
+        low: perPage.reduce((s, arr) => s + arr[i].low, 0),
+        close: perPage.reduce((s, arr) => s + arr[i].close, 0),
+        orders: perPage.reduce((s, arr) => s + arr[i].orders, 0)
+      });
+    }
+    return agg;
+  }
+
+  function stopAnalyticsLive() {
+    analyticsState.live = false;
+    if (analyticsState.timer) {
+      clearInterval(analyticsState.timer);
+      analyticsState.timer = null;
+    }
+    const btn = document.getElementById("btn-analytics-live");
+    const dot = document.getElementById("live-dot");
+    if (btn && dot) {
+      btn.className = "px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold transition flex items-center gap-1.5";
+      dot.className = "w-2 h-2 rounded-full bg-[var(--muted-foreground)]";
+    }
+  }
+
+  function toggleAnalyticsLive() {
+    if (analyticsState.live) {
+      stopAnalyticsLive();
+      return;
+    }
+    analyticsState.live = true;
+    const btn = document.getElementById("btn-analytics-live");
+    const dot = document.getElementById("live-dot");
+    btn.className = "px-3 py-1.5 rounded-lg border border-[var(--success)] bg-[var(--content)] text-[var(--success)] text-xs font-semibold transition flex items-center gap-1.5";
+    dot.className = "w-2 h-2 rounded-full bg-[var(--success)] pulse-dot";
+    analyticsState.timer = setInterval(() => {
+      if (state.role !== "customer" || state.ctab !== "analytics") {
+        stopAnalyticsLive();
+        return;
+      }
+      state.pages.forEach(p => {
+        const pts = getSeriesForPage(p.id, analyticsState.tf);
+        if (!pts.length) return;
+        const last = pts[pts.length - 1];
+        const delta = Math.round((Math.random() - 0.44) * 14);
+        const nextClose = Math.max(4, last.close + delta);
+        const nextHigh = Math.max(nextClose, last.close) + Math.round(Math.random() * 6);
+        const nextLow = Math.max(1, Math.min(nextClose, last.close) - Math.round(Math.random() * 5));
+        const nextOrders = Math.max(0, Math.round(nextClose * (0.1 + Math.random() * 0.08)));
+        const tag = analyticsState.tf === "24h"
+          ? `${String(new Date().getHours()).padStart(2, "0")}:${String(Math.floor(Math.random() * 60)).padStart(2, "0")}`
+          : last.label;
+        pts.push({ label: tag, open: last.close, high: nextHigh, low: nextLow, close: nextClose, orders: nextOrders });
+        if (pts.length > 36) pts.shift();
+      });
+      renderAnalytics();
+    }, 2000);
+  }
+
+  function renderAnalyticsTicker(series) {
+    const totalMsgs = series.reduce((s, x) => s + x.close, 0);
+    const totalOrders = series.reduce((s, x) => s + x.orders, 0);
+    const convRate = totalMsgs ? ((totalOrders / totalMsgs) * 100).toFixed(1) : "0.0";
+    const last = series[series.length - 1] || { close: 0, orders: 0 };
+    const prev = series[series.length - 2] || last;
+    const msgPct = prev.close ? (((last.close - prev.close) / prev.close) * 100).toFixed(1) : "0.0";
+    const ordPct = prev.orders ? (((last.orders - prev.orders) / prev.orders) * 100).toFixed(1) : "0.0";
+    const msgUp = Number(msgPct) >= 0;
+    const ordUp = Number(ordPct) >= 0;
+    const peak = series.reduce((best, cur) => (cur.close > best.close ? cur : best), series[0] || { label: "-", close: 0, orders: 0 });
+
+    const cards = [
+      {
+        label: "Tổng tin nhắn",
+        value: totalMsgs.toLocaleString("vi-VN"),
+        badge: `${msgUp ? "▲" : "▼"} ${msgUp ? "+" : ""}${msgPct}%`,
+        badgeClass: msgUp ? "text-[var(--success)]" : "text-[var(--error)]",
+        color: "text-[var(--primary)]"
+      },
+      {
+        label: "Đã chốt đơn",
+        value: totalOrders.toLocaleString("vi-VN"),
+        badge: `${ordUp ? "▲" : "▼"} ${ordUp ? "+" : ""}${ordPct}%`,
+        badgeClass: ordUp ? "text-[var(--success)]" : "text-[var(--error)]",
+        color: "text-[var(--success)]"
+      },
+      {
+        label: "Tỷ lệ chốt trung bình",
+        value: `${convRate}%`,
+        badge: `${Number(convRate) >= 13 ? "▲ Hiệu quả cao" : "● Ổn định"}`,
+        badgeClass: Number(convRate) >= 13 ? "text-[var(--success)]" : "text-[var(--warning)]",
+        color: "text-[var(--accent)]"
+      },
+      {
+        label: "Khung giờ đỉnh",
+        value: peak.label,
+        badge: `${peak.close} tin • ${peak.orders} đơn`,
+        badgeClass: "text-[var(--muted-foreground)]",
+        color: "text-[var(--foreground)]"
+      }
+    ];
+
+    document.getElementById("analytics-ticker").innerHTML = cards.map(c => `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">${c.label}</div>
+        <div class="text-2xl font-bold ${c.color}">${c.value}</div>
+        <div class="text-xs font-semibold ${c.badgeClass}">${c.badge}</div>
+      </div>
+    `).join("");
+  }
+
+  function buildSparklineSvg(pts, isUp) {
+    const w = 110, h = 30, pad = 2;
+    const vals = pts.map(p => p.close);
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const span = Math.max(1, max - min);
+    const coords = vals.map((v, i) => {
+      const x = pad + (i / Math.max(1, vals.length - 1)) * (w - pad * 2);
+      const y = h - pad - ((v - min) / span) * (h - pad * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    const color = isUp ? "var(--success)" : "var(--error)";
+    return `<svg viewBox="0 0 ${w} ${h}" class="w-28 h-8 overflow-visible"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}" /></svg>`;
+  }
+
+  function renderAnalyticsTable() {
+    const tfLabel = analyticsState.tf === "24h" ? "Hôm nay (24h)" : analyticsState.tf === "7d" ? "7 ngày gần nhất" : "30 ngày gần nhất";
+    document.getElementById("analytics-table-label").textContent = tfLabel;
+    document.getElementById("analytics-page-table").innerHTML = state.pages.map(p => {
+      const pts = getSeriesForPage(p.id, analyticsState.tf);
+      const msgs = pts.reduce((s, x) => s + x.close, 0);
+      const orders = pts.reduce((s, x) => s + x.orders, 0);
+      const rate = msgs ? ((orders / msgs) * 100).toFixed(1) : "0.0";
+      const firstHalf = pts.slice(0, Math.max(1, Math.floor(pts.length / 2))).reduce((s, x) => s + x.close, 0);
+      const secondHalf = pts.slice(Math.floor(pts.length / 2)).reduce((s, x) => s + x.close, 0);
+      const pct = firstHalf ? (((secondHalf - firstHalf) / firstHalf) * 100).toFixed(1) : "0.0";
+      const isUp = Number(pct) >= 0;
+      return `
+        <tr class="hover:bg-[var(--content)] transition">
+          <td class="px-4 py-2.5 font-semibold whitespace-nowrap">${escapeHtml(p.name)}</td>
+          <td class="px-4 py-2 whitespace-nowrap">${buildSparklineSvg(pts, isUp)}</td>
+          <td class="px-4 py-2.5 font-mono whitespace-nowrap">${msgs.toLocaleString("vi-VN")}</td>
+          <td class="px-4 py-2.5 font-mono font-semibold text-[var(--success)] whitespace-nowrap">${orders.toLocaleString("vi-VN")}</td>
+          <td class="px-4 py-2.5 whitespace-nowrap">${rate}%</td>
+          <td class="px-4 py-2.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-xs font-semibold ${isUp ? "text-[var(--success)]" : "text-[var(--error)]"}">
+              ${isUp ? "▲ +" : "▼ "}${pct}%
+            </span>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function drawStockChart() {
+    const wrap = document.getElementById("stock-chart-wrap");
+    const canvas = document.getElementById("stock-chart-canvas");
+    if (!wrap || !canvas || wrap.clientWidth === 0) return;
+
+    const series = analyticsState.series;
+    if (!series.length) return;
+
+    const css = getComputedStyle(document.documentElement);
+    const cFg = css.getPropertyValue("--foreground").trim() || "#eaf4ff";
+    const cMuted = css.getPropertyValue("--muted-foreground").trim() || "#a8c0e0";
+    const cLine = css.getPropertyValue("--chart-1").trim() || "#00e5ff";
+    const cUp = css.getPropertyValue("--success").trim() || "#00f5a0";
+    const cDown = css.getPropertyValue("--error").trim() || "#ff4d6d";
+    const cBorder = css.getPropertyValue("--card-border").trim() || "rgba(255,255,255,0.1)";
+    const cMa = css.getPropertyValue("--warning").trim() || "#ffb800";
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = wrap.clientWidth;
+    const H = wrap.clientHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = `${W}px`;
+    canvas.style.height = `${H}px`;
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const padL = 10;
+    const padR = 54;
+    const padT = 18;
+    const padB = 30;
+    const plotW = Math.max(40, W - padL - padR);
+    const plotH = Math.max(80, H - padT - padB);
+    const volH = Math.round(plotH * 0.24);
+    const mainH = plotH - volH - 12;
+
+    const maxMsg = Math.max(10, ...series.map(d => (analyticsState.ctype === "candle" ? d.high : d.close))) * 1.12;
+    const minMsg = analyticsState.ctype === "candle"
+      ? Math.max(0, Math.min(...series.map(d => d.low)) * 0.85)
+      : 0;
+    const spanMsg = Math.max(1, maxMsg - minMsg);
+    const maxOrd = Math.max(3, ...series.map(d => d.orders)) * 1.2;
+
+    const stepX = plotW / Math.max(1, series.length);
+    const xAt = i => padL + stepX * i + stepX / 2;
+    const yMsg = v => padT + mainH - ((v - minMsg) / spanMsg) * mainH;
+    const yVolTop = padT + mainH + 12;
+
+    // Grid & Right Y-axis (TradingView style)
+    ctx.font = "11px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    const gridSteps = 5;
+    for (let g = 0; g <= gridSteps; g++) {
+      const val = minMsg + (spanMsg * g) / gridSteps;
+      const y = yMsg(val);
+      ctx.strokeStyle = cBorder;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = cMuted;
+      ctx.fillText(Math.round(val).toString(), W - padR + 8, y);
+    }
+
+    // Vertical grid & X-axis labels
+    const labelEvery = series.length > 20 ? 4 : series.length > 12 ? 2 : 1;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    series.forEach((d, i) => {
+      if (i % labelEvery !== 0 && i !== series.length - 1) return;
+      const x = xAt(i);
+      ctx.strokeStyle = cBorder;
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, padT + plotH);
+      ctx.stroke();
+      ctx.fillStyle = cMuted;
+      ctx.fillText(d.label, x, padT + plotH + 8);
+    });
+
+    // Bottom Volume Bars (Closed Orders)
+    const barW = Math.max(4, Math.min(20, stepX * 0.56));
+    series.forEach((d, i) => {
+      const prev = i > 0 ? series[i - 1].close : d.open;
+      const isUp = d.close >= prev;
+      const bh = Math.max(3, (d.orders / maxOrd) * volH);
+      const x = xAt(i) - barW / 2;
+      const y = yVolTop + volH - bh;
+      ctx.globalAlpha = 0.42;
+      ctx.fillStyle = isUp ? cUp : cDown;
+      ctx.fillRect(x, y, barW, bh);
+    });
+    ctx.globalAlpha = 1;
+
+    // Volume baseline divider
+    ctx.strokeStyle = cBorder;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, yVolTop + volH);
+    ctx.lineTo(W - padR, yVolTop + volH);
+    ctx.stroke();
+
+    if (analyticsState.ctype === "candle") {
+      // Candlestick Mode (OHLC)
+      const cw = Math.max(5, Math.min(18, stepX * 0.52));
+      series.forEach((d, i) => {
+        const x = xAt(i);
+        const isUp = d.close >= d.open;
+        const color = isUp ? cUp : cDown;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x, yMsg(d.high));
+        ctx.lineTo(x, yMsg(d.low));
+        ctx.stroke();
+
+        const yTop = Math.min(yMsg(d.open), yMsg(d.close));
+        const bodyH = Math.max(3, Math.abs(yMsg(d.close) - yMsg(d.open)));
+        ctx.fillStyle = color;
+        ctx.fillRect(x - cw / 2, yTop, cw, bodyH);
+      });
+
+      // Moving Average Line (window 3)
+      ctx.strokeStyle = cMa;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      series.forEach((d, i) => {
+        const start = Math.max(0, i - 2);
+        const slice = series.slice(start, i + 1);
+        const avg = slice.reduce((s, x) => s + x.close, 0) / slice.length;
+        const x = xAt(i);
+        const y = yMsg(avg);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    } else {
+      // Line + Gradient Area Mode
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + mainH);
+      grad.addColorStop(0, "rgba(0, 229, 255, 0.28)");
+      grad.addColorStop(1, "rgba(0, 229, 255, 0.0)");
+
+      ctx.beginPath();
+      series.forEach((d, i) => {
+        const x = xAt(i);
+        const y = yMsg(d.close);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.lineTo(xAt(series.length - 1), padT + mainH);
+      ctx.lineTo(xAt(0), padT + mainH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Main message line
+      ctx.strokeStyle = cLine;
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      series.forEach((d, i) => {
+        const x = xAt(i);
+        const y = yMsg(d.close);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Secondary scaled Closed-Order line
+      ctx.strokeStyle = cUp;
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      series.forEach((d, i) => {
+        const x = xAt(i);
+        const scaled = minMsg + (d.orders / maxOrd) * spanMsg * 0.72;
+        const y = yMsg(scaled);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Up/Down dots on message line
+      series.forEach((d, i) => {
+        const prev = i > 0 ? series[i - 1].close : d.open;
+        const isUp = d.close >= prev;
+        ctx.fillStyle = isUp ? cUp : cDown;
+        ctx.beginPath();
+        ctx.arc(xAt(i), yMsg(d.close), i === analyticsState.hoverIdx ? 5 : 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // Latest price tag on right axis
+    const last = series[series.length - 1];
+    const lastY = yMsg(last.close);
+    ctx.fillStyle = last.close >= last.open ? cUp : cDown;
+    ctx.fillRect(W - padR + 2, lastY - 9, padR - 4, 18);
+    ctx.fillStyle = "#03131f";
+    ctx.font = "bold 11px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(last.close), W - padR + 2 + (padR - 4) / 2, lastY);
+
+    // Crosshair & Tooltip on Hover
+    const idx = analyticsState.hoverIdx;
+    const tip = document.getElementById("stock-tooltip");
+    if (idx >= 0 && idx < series.length) {
+      const d = series[idx];
+      const cx = xAt(idx);
+      const cy = yMsg(d.close);
+      ctx.strokeStyle = cFg;
+      ctx.globalAlpha = 0.4;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx, padT);
+      ctx.lineTo(cx, padT + plotH);
+      ctx.moveTo(padL, cy);
+      ctx.lineTo(W - padR, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      const prev = idx > 0 ? series[idx - 1].close : d.open;
+      const pct = prev ? (((d.close - prev) / prev) * 100).toFixed(1) : "0.0";
+      const isUp = Number(pct) >= 0;
+      const rate = d.close ? ((d.orders / d.close) * 100).toFixed(1) : "0.0";
+
+      tip.innerHTML = `
+        <div class="font-bold text-[var(--foreground)] border-b border-[var(--card-border)] pb-1">${escapeHtml(d.label)}</div>
+        <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)]">Tin nhắn:</span><span class="font-mono font-semibold text-[var(--primary)]">${d.close}</span></div>
+        ${analyticsState.ctype === "candle" ? `<div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)]">Cao / Thấp:</span><span class="font-mono">${d.high} / ${d.low}</span></div>` : ""}
+        <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)]">Biến động:</span><span class="font-semibold ${isUp ? "text-[var(--success)]" : "text-[var(--error)]"}">${isUp ? "▲ +" : "▼ "}${pct}%</span></div>
+        <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)]">Chốt đơn:</span><span class="font-mono font-semibold text-[var(--success)]">${d.orders}</span></div>
+        <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)]">Tỷ lệ chốt:</span><span class="font-mono">${rate}%</span></div>
+      `;
+      tip.classList.remove("hidden");
+      const placeLeft = cx > W * 0.62 ? Math.max(8, cx - 190) : Math.min(W - padR - 180, cx + 14);
+      tip.style.left = `${Math.max(8, placeLeft)}px`;
+      tip.style.top = `${Math.max(8, Math.min(H - 140, cy - 20))}px`;
+    } else if (tip) {
+      tip.classList.add("hidden");
+    }
+  }
+
+  function syncAnalyticsButtons() {
+    document.querySelectorAll(".atf-btn").forEach(btn => {
+      const active = btn.dataset.tf === analyticsState.tf;
+      btn.className = active
+        ? "atf-btn px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "atf-btn px-2.5 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition";
+    });
+    document.querySelectorAll(".actype-btn").forEach(btn => {
+      const active = btn.dataset.ctype === analyticsState.ctype;
+      btn.className = active
+        ? "actype-btn px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "actype-btn px-2.5 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition";
+    });
+  }
+
+  function renderAnalytics() {
+    syncAnalyticsButtons();
+    analyticsState.series = getActiveSeries();
+    const filter = document.getElementById("analytics-page-filter").value || "all";
+    document.getElementById("stock-chart-title").textContent =
+      filter === "all" ? "Tổng hợp tất cả Page" : pageNameById(filter);
+    renderAnalyticsTicker(analyticsState.series);
+    renderAnalyticsTable();
+    requestAnimationFrame(drawStockChart);
+  }
+
+  document.getElementById("analytics-page-filter").onchange = () => {
+    analyticsState.hoverIdx = -1;
+    renderAnalytics();
+  };
+  document.querySelectorAll(".atf-btn").forEach(btn => {
+    btn.onclick = () => {
+      analyticsState.tf = btn.dataset.tf;
+      analyticsState.hoverIdx = -1;
+      renderAnalytics();
+    };
+  });
+  document.querySelectorAll(".actype-btn").forEach(btn => {
+    btn.onclick = () => {
+      analyticsState.ctype = btn.dataset.ctype;
+      renderAnalytics();
+    };
+  });
+  document.getElementById("btn-analytics-live").onclick = toggleAnalyticsLive;
+
+  const stockCanvas = document.getElementById("stock-chart-canvas");
+  function updateStockHover(clientX) {
+    const rect = stockCanvas.getBoundingClientRect();
+    const plotW = Math.max(40, rect.width - 10 - 54);
+    const relX = clientX - rect.left - 10;
+    const len = analyticsState.series.length;
+    if (!len || relX < 0 || relX > plotW) {
+      analyticsState.hoverIdx = -1;
+    } else {
+      analyticsState.hoverIdx = Math.min(len - 1, Math.max(0, Math.floor((relX / plotW) * len)));
+    }
+    drawStockChart();
+  }
+  stockCanvas.addEventListener("mousemove", e => updateStockHover(e.clientX));
+  stockCanvas.addEventListener("mouseleave", () => {
+    analyticsState.hoverIdx = -1;
+    drawStockChart();
+  });
+  stockCanvas.addEventListener("touchmove", e => {
+    if (e.touches && e.touches[0]) updateStockHover(e.touches[0].clientX);
+  }, { passive: true });
+  stockCanvas.addEventListener("touchend", () => {
+    analyticsState.hoverIdx = -1;
+    drawStockChart();
+  });
+  window.addEventListener("resize", () => {
+    if (state.role === "customer" && state.ctab === "analytics") drawStockChart();
+  });
 
   // ==================== ZALO SUPPORT BUTTON ====================
   const zaloBtn = document.getElementById("btn-zalo-support");
