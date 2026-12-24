@@ -66,9 +66,9 @@
       --chart-3: #059669;
       --chart-4: #d97706;
     }
-    html { font-size: 16px; }
-    @media (min-width: 768px) { html { font-size: 18px; } }
-    @media (min-width: 1440px) { html { font-size: 19px; } }
+    html { font-size: 15px; }
+    @media (min-width: 768px) { html { font-size: 16.5px; } }
+    @media (min-width: 1440px) { html { font-size: 17px; } }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
@@ -1033,7 +1033,7 @@
     ].map(k => `
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-1">
         <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
-        <div class="text-2xl sm:text-3xl font-bold ${k.color}">${k.value}</div>
+        <div class="text-2xl font-bold ${k.color}">${k.value}</div>
         <div class="text-xs text-[var(--muted-foreground)]">${k.sub}</div>
       </div>
     `).join("");
@@ -1315,7 +1315,7 @@
     ].map(k => `
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-1">
         <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
-        <div class="text-2xl sm:text-3xl font-bold ${k.color}">${k.value}</div>
+        <div class="text-2xl font-bold ${k.color}">${k.value}</div>
         <div class="text-xs text-[var(--muted-foreground)]">${k.sub}</div>
       </div>
     `).join("");
